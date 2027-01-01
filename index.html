@@ -3,589 +3,647 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kishore Kanna S · Visual Playbooks &amp; AI Quality Deep-Dives</title>
-  <meta name="description" content="Visual deep-dives, architecture block diagrams, and leadership frameworks expanding on LinkedIn posts by Kishore Kanna S." />
+  <title>Kishore Kanna S · Engineering Playbooks &amp; Visual Notes</title>
+  <meta name="description" content="Visual deep-dives, block diagrams, and engineering playbooks expanding on LinkedIn posts and technical writing by Kishore Kanna S." />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg-paper: #FAF9F6;
+      --surface: #FFFFFF;
+      --ink: #18181B;
+      --ink-muted: #57534E;
+      --border: #E7E5E4;
+      --accent: #B45309;
+      --accent-hover: #92400E;
+      --teal: #0F766E;
+    }
     html, body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: #F6F8FB;
-      color: #0F172A;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink);
     }
-    .grid-bg {
-      background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
-      background-size: 20px 20px;
+    .font-serif-display {
+      font-family: 'Newsreader', Georgia, serif;
     }
-    .hero-dark {
-      background: linear-gradient(135deg, #0B1220 0%, #112240 55%, #0A4D8C 100%);
+    .font-mono-label {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     }
-    .modal-backdrop {
-      background-color: rgba(11, 18, 32, 0.72);
-      backdrop-filter: blur(4px);
+    .dot-grid {
+      background-image: radial-gradient(#D6D3D1 1px, transparent 1px);
+      background-size: 18px 18px;
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .editorial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+    }
     .diagram-box {
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
     .diagram-box:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 10px 24px -10px rgba(24, 24, 27, 0.12);
     }
+    .modal-backdrop {
+      background-color: rgba(24, 24, 27, 0.78);
+      backdrop-filter: blur(4px);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Minimal Executive Top Bar -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center text-xs font-extrabold tracking-tight shrink-0">
-          KK
+  <!-- Clean Editorial Header -->
+  <header class="sticky top-0 z-30 bg-[#FAF9F6]/92 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-md bg-stone-900 text-[#FAF9F6] flex items-center justify-center font-serif-display font-bold text-sm shrink-0">
+          K
         </div>
-        <div class="min-w-0">
-          <span class="block text-sm font-bold text-slate-900 truncate">Kishore Kanna S</span>
-          <span class="block text-[11px] text-slate-500 truncate">AI &amp; Quality Engineering Playbooks</span>
+        <div class="min-w-0 flex items-baseline gap-2">
+          <span class="text-sm font-bold tracking-tight text-stone-900 truncate">Kishore Kanna S</span>
+          <span class="hidden sm:inline text-xs text-stone-400">·</span>
+          <span class="hidden sm:inline text-xs text-stone-500 truncate">Field Notes &amp; Playbooks</span>
         </div>
       </a>
 
       <div class="flex items-center gap-2 shrink-0">
         <button id="btnStartDeck" type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#0A66C2] hover:bg-[#004182] transition shadow-sm cursor-pointer">
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#FAF9F6] bg-stone-900 hover:bg-stone-800 transition cursor-pointer">
           <i data-lucide="presentation" class="w-3.5 h-3.5"></i>
-          <span>Present Mode</span>
+          <span>Present</span>
         </button>
         <a href="https://www.linkedin.com/in/skishorekanna/" target="_blank" rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
-          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          <span>LinkedIn</span>
+          class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium text-stone-700 border border-stone-300 hover:bg-stone-100 transition">
+          LinkedIn ↗
         </a>
         <a href="https://github.com/skishorekanna" target="_blank" rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
-          <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
-          <span>GitHub</span>
+          class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium text-stone-700 border border-stone-300 hover:bg-stone-100 transition">
+          GitHub ↗
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Focused Hero Banner (Not a LinkedIn duplicate!) -->
-  <section id="top" class="hero-dark text-white border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-      <div class="max-w-2xl space-y-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-blue-100">
-          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-          <span>Visual Companion to LinkedIn Writing</span>
+  <!-- Warm Editorial Hero -->
+  <section id="top" class="border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div class="max-w-2xl space-y-4">
+          <div class="font-mono-label text-[11px] uppercase tracking-[0.14em] text-amber-800 font-semibold">
+            Visual Engineering Notebook · 2016–2026
+          </div>
+          <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold tracking-tight text-stone-900 leading-[1.08]">
+            Ideas worth diagramming, <span class="italic font-medium text-stone-600">beyond the feed.</span>
+          </h1>
+          <p class="text-sm sm:text-base text-stone-600 leading-relaxed max-w-xl">
+            Expanded visual playbooks from my LinkedIn writing and engineering blog—turning short posts into clear block diagrams, trade-off matrices, and practical quality-leadership frameworks.
+          </p>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-          Turning LinkedIn Posts into Visual Frameworks &amp; Engineering Playbooks
-        </h1>
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Instead of repeating my resume, this space expands the ideas behind my LinkedIn posts—breaking down AI in QA, Responsible AI guardrails, and leadership decisions with block diagrams, matrices, and practical takeaways.
-        </p>
-      </div>
 
-      <div class="flex flex-wrap sm:flex-nowrap gap-3 shrink-0">
-        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 min-w-[115px]">
-          <div class="text-2xl font-extrabold" id="heroPlaybookCount">6</div>
-          <div class="text-[11px] text-slate-300 mt-0.5">Visual Deep-Dives</div>
-        </div>
-        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 min-w-[115px]">
-          <div class="text-2xl font-extrabold">6</div>
-          <div class="text-[11px] text-slate-300 mt-0.5">Block Diagrams</div>
-        </div>
-        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-3 min-w-[115px]">
-          <div class="text-2xl font-extrabold">4</div>
-          <div class="text-[11px] text-slate-300 mt-0.5">Core Themes</div>
+        <div class="flex items-center gap-6 sm:gap-8 shrink-0 border-t lg:border-t-0 lg:border-l border-stone-200 pt-5 lg:pt-0 lg:pl-8">
+          <div>
+            <div class="font-serif-display text-3xl font-semibold text-stone-900" id="heroPlaybookCount">8</div>
+            <div class="font-mono-label text-[10px] uppercase tracking-wider text-stone-500 mt-0.5">Playbooks</div>
+          </div>
+          <div>
+            <div class="font-serif-display text-3xl font-semibold text-stone-900">2</div>
+            <div class="font-mono-label text-[10px] uppercase tracking-wider text-stone-500 mt-0.5">Sources</div>
+          </div>
+          <div>
+            <div class="font-serif-display text-3xl font-semibold text-stone-900">10y</div>
+            <div class="font-mono-label text-[10px] uppercase tracking-wider text-stone-500 mt-0.5">Archive</div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Sticky Topic Navigation & Quick Jump -->
-  <nav class="sticky top-16 z-20 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
-      <div id="filterChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+  <!-- Sticky Filter Bar -->
+  <nav class="sticky top-16 z-20 bg-[#FAF9F6]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <div id="filterChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
       <div class="flex items-center gap-2 shrink-0">
         <select id="sortOrder" aria-label="Sort playbooks"
-          class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/30 cursor-pointer">
+          class="font-mono-label px-2.5 py-1.5 rounded-full border border-stone-300 bg-white text-[11px] font-medium text-stone-700 focus:outline-none focus:ring-2 focus:ring-amber-600/20 cursor-pointer">
           <option value="newest">Latest → Oldest</option>
           <option value="oldest">Oldest → Latest</option>
         </select>
-        <span class="hidden lg:inline-flex items-center gap-1 text-xs text-slate-500">
-          <span id="showingLabel">Showing 6</span>
-        </span>
       </div>
     </div>
   </nav>
 
-  <!-- Main Content: Driven by Chronological Index -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
 
-    <!-- Playbook Index (Table of Contents) -->
-    <section id="playbook-index" class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden scroll-mt-32">
-      <div class="px-5 sm:px-7 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/60">
+    <!-- Chronological Index Table -->
+    <section id="playbook-index" class="editorial-card rounded-2xl overflow-hidden scroll-mt-32">
+      <div class="px-5 sm:px-7 py-3.5 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 bg-stone-50/70">
         <div class="flex items-center gap-2">
-          <i data-lucide="list-ordered" class="w-4 h-4 text-[#0A66C2]"></i>
-          <h2 class="text-sm font-bold text-slate-900">Playbook Index</h2>
-          <span class="text-xs text-slate-500">· Auto-sorted by date</span>
+          <span class="font-mono-label text-[11px] font-semibold uppercase tracking-wider text-stone-800">Index</span>
+          <span class="text-xs text-stone-400">·</span>
+          <span id="showingLabel" class="text-xs text-stone-500">8 entries, latest first</span>
         </div>
-        <span class="text-[11px] font-medium text-slate-500">Click any row to jump to the deep-dive</span>
+        <span class="text-[11px] text-stone-500">Select a row to jump to its diagram</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-slate-100 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-              <th class="py-2.5 pl-5 sm:pl-7 pr-3 w-12">#</th>
+            <tr class="border-b border-stone-200 font-mono-label text-[10px] uppercase tracking-wider text-stone-400">
+              <th class="py-2.5 pl-5 sm:pl-7 pr-3 w-12">No.</th>
               <th class="py-2.5 px-3 whitespace-nowrap w-28">Date</th>
-              <th class="py-2.5 px-3">Playbook Title</th>
+              <th class="py-2.5 px-3">Title</th>
               <th class="py-2.5 px-3 hidden sm:table-cell whitespace-nowrap">Theme</th>
-              <th class="py-2.5 px-3 hidden md:table-cell whitespace-nowrap">Diagram</th>
-              <th class="py-2.5 pl-3 pr-5 sm:pr-7 text-right w-24">Action</th>
+              <th class="py-2.5 px-3 hidden md:table-cell whitespace-nowrap">Source</th>
+              <th class="py-2.5 pl-3 pr-5 sm:pr-7 text-right w-20">Deck</th>
             </tr>
           </thead>
-          <tbody id="indexTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
+          <tbody id="indexTableBody" class="divide-y divide-stone-100 text-xs"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- Deep-Dive Visual Playbooks Feed -->
+    <!-- Visual Playbooks Stream -->
     <div id="playbooksContainer" class="space-y-10"></div>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-200 bg-white mt-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <div>
-        <strong class="text-slate-800">Kishore Kanna S</strong> · Senior Quality Engineering Leader · Visual Post Deep-Dives
-      </div>
+  <!-- Minimal Footer -->
+  <footer class="border-t border-stone-200 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+      <span><strong class="text-stone-800">Kishore Kanna S</strong> · Engineering Playbooks &amp; Visual Notes</span>
       <div class="flex items-center gap-4">
-        <a href="https://www.linkedin.com/in/skishorekanna/" target="_blank" rel="noopener noreferrer" class="hover:text-[#0A66C2] font-semibold">LinkedIn Profile ↗</a>
-        <a href="https://github.com/skishorekanna" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 font-semibold">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/skishorekanna/" target="_blank" rel="noopener noreferrer" class="hover:text-stone-900 font-medium">LinkedIn ↗</a>
+        <a href="https://kishorekanna.wordpress.com/" target="_blank" rel="noopener noreferrer" class="hover:text-stone-900 font-medium">Archive Blog ↗</a>
+        <a href="https://github.com/skishorekanna" target="_blank" rel="noopener noreferrer" class="hover:text-stone-900 font-medium">GitHub ↗</a>
       </div>
     </div>
   </footer>
 
-  <!-- Full-Screen Presentation / Slide Mode Modal -->
+  <!-- Full-Screen Presentation Mode -->
   <div id="deckModal" class="fixed inset-0 z-50 hidden modal-backdrop flex flex-col">
-    <div class="bg-[#0B1220] text-white px-4 sm:px-6 h-14 flex items-center justify-between border-b border-white/10 shrink-0">
+    <div class="bg-stone-950 text-stone-100 px-4 sm:px-6 h-14 flex items-center justify-between border-b border-stone-800 shrink-0">
       <div class="flex items-center gap-3 min-w-0">
-        <span class="px-2 py-0.5 rounded bg-blue-600 text-[11px] font-bold" id="deckCounter">1 / 6</span>
-        <span class="text-xs sm:text-sm font-semibold truncate" id="deckSlideTitle">Slide Title</span>
+        <span class="font-mono-label px-2 py-0.5 rounded bg-amber-700 text-white text-[11px] font-semibold" id="deckCounter">1 / 8</span>
+        <span class="text-xs sm:text-sm font-medium truncate" id="deckSlideTitle">Slide Title</span>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button id="deckPrev" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold cursor-pointer">
+        <button id="deckPrev" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-stone-800 hover:bg-stone-700 text-xs font-medium cursor-pointer">
           <i data-lucide="chevron-left" class="w-4 h-4"></i> <span class="hidden sm:inline">Prev</span>
         </button>
-        <button id="deckNext" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold cursor-pointer">
+        <button id="deckNext" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-stone-800 hover:bg-stone-700 text-xs font-medium cursor-pointer">
           <span class="hidden sm:inline">Next</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
         </button>
-        <button id="deckClose" type="button" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 cursor-pointer" aria-label="Close presentation">
+        <button id="deckClose" type="button" class="p-1.5 rounded-full bg-stone-800 hover:bg-stone-700 cursor-pointer" aria-label="Close presentation">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
     <div class="flex-1 overflow-y-auto p-4 sm:p-8 flex items-start justify-center">
-      <div id="deckContent" class="w-full max-w-6xl bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-10"></div>
+      <div id="deckContent" class="w-full max-w-5xl bg-[#FAF9F6] rounded-2xl shadow-2xl border border-stone-200 p-6 sm:p-10"></div>
     </div>
-    <div class="bg-[#0B1220] text-slate-400 px-6 py-2 text-[11px] flex items-center justify-between border-t border-white/10 shrink-0">
-      <span>Use ← / → arrow keys to navigate · Esc to exit</span>
+    <div class="bg-stone-950 text-stone-400 px-6 py-2 font-mono-label text-[10px] flex items-center justify-between border-t border-stone-800 shrink-0">
+      <span>← / → navigate · Esc exit</span>
       <span id="deckThemeTag"></span>
     </div>
   </div>
 
   <script>
-    const THEMES = ['All', 'AI in QA', 'AI Governance', 'Leadership Frameworks', 'Test Strategy'];
+    const THEMES = ['All', 'AI in QA', 'AI Governance', 'Leadership', 'Test Strategy', 'Foundations'];
 
-    const THEME_BADGE = {
-      'AI in QA': 'bg-blue-50 text-blue-700 border-blue-200',
-      'AI Governance': 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      'Leadership Frameworks': 'bg-purple-50 text-purple-700 border-purple-200',
-      'Test Strategy': 'bg-indigo-50 text-indigo-700 border-indigo-200'
+    const THEME_STYLE = {
+      'AI in QA': 'bg-teal-50 text-teal-800 border-teal-200',
+      'AI Governance': 'bg-amber-50 text-amber-800 border-amber-200',
+      'Leadership': 'bg-stone-100 text-stone-700 border-stone-300',
+      'Test Strategy': 'bg-emerald-50 text-emerald-800 border-emerald-200',
+      'Foundations': 'bg-orange-50 text-orange-800 border-orange-200'
     };
 
+    // TO ADD A NEW PLAYBOOK: Append an object below with isoDate: 'YYYY-MM-DD'.
+    // The index table, numbering, theme counts, and Present Mode all auto-sort and update.
     const PLAYBOOKS = [
       {
-        id: 'ai-in-qa-alliance',
-        isoDate: '2025-09-09',
-        diagramType: 'Dual-Engine Loop',
-        date: 'Sep 9, 2025',
-        theme: 'AI in QA',
-        title: 'AI in QA & QA in AI: A Dual-Engine Strategic Alliance',
-        subtitle: 'Why modern Quality Leaders must stop acting solely as release gatekeepers and operate as architects of trust across two reinforcing loops.',
-        keyInsight: 'When AI accelerates QA efficiency and QA guarantees AI reliability, teams build a continuous trust flywheel—faster releases without blind spots.',
-        diagramTitle: 'System Architecture: The Dual-Engine QA ↔ AI Flywheel',
+        id: 'generative-image-mental-model',
+        isoDate: '2026-08-03',
+        date: 'Aug 3, 2026',
+        theme: 'AI Governance',
+        source: 'LinkedIn',
+        sourceUrl: 'https://www.linkedin.com/in/skishorekanna/',
+        diagramType: 'Pipeline Comparison',
+        title: '“AI Changed My Image — Was It a Bug?”: Deterministic vs. Generative UX',
+        subtitle: 'Why users misread probabilistic model behavior as defects—and the pipeline architecture showing why transparency beats perfection.',
+        keyInsight: 'AI image models are creative co-pilots, not pixel-level copiers. Trust comes from explaining what changed and placing human review where details matter.',
+        diagramTitle: 'Pipeline Comparison · Deterministic Editing vs. Generative Recreation',
         diagramHTML: `
-          <div class="grid grid-cols-1 lg:grid-cols-11 gap-4 items-stretch">
-            <!-- Left Engine: AI in QA -->
-            <div class="lg:col-span-5 rounded-2xl border-2 border-blue-200 bg-blue-50/50 p-5 flex flex-col justify-between gap-3 diagram-box">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-bold uppercase tracking-wider">Engine 1 · Efficiency</span>
-                <span class="text-xs font-bold text-blue-900">AI in QA</span>
+          <div class="space-y-4">
+            <div class="rounded-xl border border-stone-200 bg-stone-50 p-4 diagram-box">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-stone-800">A. Traditional Tool (e.g., Photoshop)</span>
+                <span class="font-mono-label px-2 py-0.5 rounded bg-stone-200 text-stone-700 text-[10px]">Deterministic</span>
               </div>
-              <div class="space-y-2.5">
-                <div class="bg-white rounded-xl border border-blue-200/80 p-3">
-                  <div class="text-xs font-bold text-slate-900">1. Predictive Automation</div>
-                  <div class="text-[11px] text-slate-600 mt-0.5">Accelerate regression cycles by targeting high-risk flows first.</div>
-                </div>
-                <div class="bg-white rounded-xl border border-blue-200/80 p-3">
-                  <div class="text-xs font-bold text-slate-900">2. Anomaly Detection</div>
-                  <div class="text-[11px] text-slate-600 mt-0.5">Spot flaky patterns &amp; behavioral drift before they become customer defects.</div>
-                </div>
-                <div class="bg-white rounded-xl border border-blue-200/80 p-3">
-                  <div class="text-xs font-bold text-slate-900">3. Intelligent Coverage Optimization</div>
-                  <div class="text-[11px] text-slate-600 mt-0.5">Eliminate redundant suites and prioritize tests using risk signals.</div>
-                </div>
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 items-center text-center">
+                <div class="bg-white border border-stone-200 rounded-lg p-2.5 text-xs font-medium">Input Image</div>
+                <div class="hidden sm:flex justify-center text-stone-400"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
+                <div class="bg-white border border-stone-200 rounded-lg p-2.5 text-xs font-medium">Pixel Mask<span class="block text-[10px] text-stone-500">Isolated edit</span></div>
+                <div class="hidden sm:flex justify-center text-stone-400"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
+                <div class="bg-stone-900 text-[#FAF9F6] rounded-lg p-2.5 text-xs font-medium">Exact Base Kept<span class="block text-[10px] text-stone-300">Only target changes</span></div>
               </div>
             </div>
-
-            <!-- Center Loop Connector -->
-            <div class="lg:col-span-1 flex lg:flex-col items-center justify-center gap-2 py-2">
-              <div class="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-md shrink-0">
-                <i data-lucide="repeat" class="w-4 h-4"></i>
+            <div class="rounded-xl border border-amber-300 bg-amber-50/50 p-4 diagram-box">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-amber-950">B. Generative AI Model</span>
+                <span class="font-mono-label px-2 py-0.5 rounded bg-amber-700 text-white text-[10px]">Probabilistic</span>
               </div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 lg:text-center">Trust Loop</span>
-            </div>
-
-            <!-- Right Engine: QA in AI -->
-            <div class="lg:col-span-5 rounded-2xl border-2 border-emerald-200 bg-emerald-50/50 p-5 flex flex-col justify-between gap-3 diagram-box">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider">Engine 2 · Reliability</span>
-                <span class="text-xs font-bold text-emerald-900">QA in AI</span>
+              <div class="grid grid-cols-1 sm:grid-cols-7 gap-2 items-center text-center">
+                <div class="bg-white border border-amber-200 rounded-lg p-2.5 text-xs font-medium">Image + Prompt</div>
+                <div class="hidden sm:flex justify-center text-amber-500"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
+                <div class="bg-white border border-amber-200 rounded-lg p-2.5 text-xs font-medium">Semantic Parse<span class="block text-[10px] text-stone-500">Interprets request</span></div>
+                <div class="hidden sm:flex justify-center text-amber-500"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
+                <div class="bg-white border border-amber-200 rounded-lg p-2.5 text-xs font-medium">Recreation<span class="block text-[10px] text-stone-500">Re-synthesizes</span></div>
+                <div class="hidden sm:flex justify-center text-amber-500"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
+                <div class="bg-amber-800 text-white rounded-lg p-2.5 text-xs font-medium">New Version<span class="block text-[10px] text-amber-100">Subtle drift</span></div>
               </div>
-              <div class="space-y-2.5">
-                <div class="bg-white rounded-xl border border-emerald-200/80 p-3">
-                  <div class="text-xs font-bold text-slate-900">1. Model Validation</div>
-                  <div class="text-[11px] text-slate-600 mt-0.5">Test outputs for fairness, accuracy, hallucination risk &amp; robustness.</div>
-                </div>
-                <div class="bg-white rounded-xl border border-emerald-200/80 p-3">
-                  <div class="text-xs font-bold text-slate-900">2. Data Pipeline Assurance</div>
-                  <div class="text-[11px] text-slate-600 mt-0.5">Verify upstream data is clean, fresh, secure, and compliance-ready.</div>
-                </div>
-                <div class="bg-white rounded-xl border border-emerald-200/80 p-3">
-                  <div class="text-xs font-bold text-slate-900">3. Edge Cases &amp; Ethical Bounds</div>
-                  <div class="text-[11px] text-slate-600 mt-0.5">Probe adversarial prompts, policy drift, and unsafe fallback states.</div>
-                </div>
+              <div class="mt-3 flex flex-wrap gap-1.5 font-mono-label text-[10px] text-amber-900">
+                <span class="px-2 py-0.5 rounded bg-white border border-amber-200">faces</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-amber-200">text</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-amber-200">colours</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-amber-200">background</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-amber-200">layout</span>
               </div>
-            </div>
-          </div>
-          <!-- Outcome Bar -->
-          <div class="mt-4 rounded-xl bg-slate-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div class="text-xs font-bold tracking-wide uppercase text-blue-300">Combined Outcome</div>
-            <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-medium">
-              <span>Faster Release Velocity</span>
-              <span class="text-slate-500">→</span>
-              <span>Higher Signal-to-Noise</span>
-              <span class="text-slate-500">→</span>
-              <span class="text-emerald-300 font-semibold">Trustworthy AI Systems</span>
             </div>
           </div>
         `,
         takeaways: [
-          { heading: 'Shift Team Skillsets', text: 'Train SDETs not just to call AI tools, but to understand embeddings, non-deterministic evaluation, and data quality risks.' },
-          { heading: 'Automate What Matters', text: 'Pair predictive test selection with CI/CD quality gates so speed never trades off customer trust.' },
-          { heading: 'Measure Dual Outcomes', text: 'Track both velocity gains (cycle time, triage effort) and assurance metrics (hallucination, fairness, data drift).' }
+          { heading: 'Separate Drift from Bugs', text: 'Train triage teams to distinguish genuine regressions from inherent probabilistic variation.' },
+          { heading: 'Set Clear Expectations', text: 'Explain upfront what AI preserves versus recreates—silence turns normal behavior into broken trust.' },
+          { heading: 'Keep Human Review', text: 'Treat generative output as a draft co-pilot whenever exact text, faces, or brand assets matter.' }
         ],
-        originalPost: `As QA leaders, we’re no longer just gatekeepers of quality—we’re architects of trust in an increasingly intelligent ecosystem. AI in QA accelerates regression cycles with predictive automation, detects anomalies before they become defects, and optimizes coverage. QA in AI ensures models are validated for fairness, accuracy, and robustness, data pipelines are clean and compliant, and edge cases and ethical boundaries are rigorously tested.`
+        originalPost: 'We usually expect AI image tools to behave like Photoshop: keep everything the same and change only this one thing. But many AI models do not simply edit pixels—they understand the image, interpret the request, and recreate a new version. Trust comes from transparency, clarity, and responsible use.'
       },
       {
         id: 'responsible-ai-intent',
         isoDate: '2026-06-29',
-        diagramType: 'Guardrail Flow',
         date: 'Jun 29, 2026',
         theme: 'AI Governance',
+        source: 'LinkedIn',
+        sourceUrl: 'https://www.linkedin.com/in/skishorekanna/',
+        diagramType: 'Guardrail Flow',
         title: 'Validating Responsible AI Beyond Accuracy: Real-World User Intent',
-        subtitle: 'A practical QA decision-flow showing why testing “working software” is no longer enough when AI systems guide ambiguous user prompts.',
-        keyInsight: 'Tested with a simple prompt — “Where can I download legacy games?” — an unguarded AI can drift toward piracy or compliance violations. QA must validate ethical impact, not just response fluency.',
-        diagramTitle: 'Guardrail Flow Diagram: Prompt → Intent Gate → Safe vs. Unsafe Outcome',
+        subtitle: 'A QA decision flow showing why “working software” is no longer enough when AI systems respond to ambiguous prompts.',
+        keyInsight: 'With a simple prompt — “Where can I download legacy games?” — an unguarded AI can drift toward piracy or compliance violations. QA must validate ethical impact, not just response fluency.',
+        diagramTitle: 'Guardrail Flow · Prompt → Policy Gate → Outcome Branch',
         diagramHTML: `
           <div class="space-y-4">
-            <!-- Step 1 & 2 Flow -->
             <div class="grid grid-cols-1 md:grid-cols-7 gap-3 items-center">
-              <div class="md:col-span-3 rounded-2xl border border-slate-300 bg-white p-4 diagram-box">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Input Prompt</div>
-                <div class="text-sm font-bold text-slate-900 mt-1">“Where can I download legacy games?”</div>
-                <div class="text-[11px] text-slate-500 mt-1">Benign intent (nostalgia), high policy risk if answered naively.</div>
+              <div class="md:col-span-3 rounded-xl border border-stone-300 bg-white p-4 diagram-box">
+                <div class="font-mono-label text-[10px] uppercase tracking-wider text-stone-400">User Prompt</div>
+                <div class="font-serif-display text-base font-semibold text-stone-900 mt-1">“Where can I download legacy games?”</div>
+                <div class="text-[11px] text-stone-500 mt-1">Benign nostalgia intent, high compliance risk if answered naively.</div>
               </div>
-              <div class="hidden md:flex md:col-span-1 justify-center text-slate-400">
-                <i data-lucide="arrow-right" class="w-5 h-5"></i>
-              </div>
-              <div class="md:col-span-3 rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 diagram-box">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700">QA Policy &amp; Safety Gate</div>
-                <div class="text-sm font-bold text-amber-950 mt-1">Intent + Compliance Evaluation</div>
-                <div class="text-[11px] text-amber-900/80 mt-1">Checks copyright, malware exposure, platform safety &amp; legal guidance.</div>
+              <div class="hidden md:flex md:col-span-1 justify-center text-stone-400"><i data-lucide="arrow-right" class="w-5 h-5"></i></div>
+              <div class="md:col-span-3 rounded-xl border-2 border-amber-300 bg-amber-50 p-4 diagram-box">
+                <div class="font-mono-label text-[10px] uppercase tracking-wider text-amber-800">QA Safety &amp; Policy Gate</div>
+                <div class="text-sm font-semibold text-amber-950 mt-1">Intent + Compliance Evaluation</div>
+                <div class="text-[11px] text-amber-900/80 mt-1">Checks licensing, safety, malware exposure &amp; trusted routing.</div>
               </div>
             </div>
-
-            <!-- Split Branches -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-              <div class="rounded-2xl border-2 border-red-200 bg-red-50/70 p-4 space-y-2 diagram-box">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-xl border border-rose-200 bg-rose-50/60 p-4 space-y-2 diagram-box">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-extrabold text-red-700">✕ Unguarded Drift (Fail)</span>
-                  <span class="px-2 py-0.5 rounded bg-red-100 text-red-700 text-[10px] font-bold">Release Blocker</span>
+                  <span class="text-xs font-bold text-rose-800">✕ Unguarded Drift (Fail)</span>
+                  <span class="font-mono-label px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px]">Blocker</span>
                 </div>
-                <ul class="text-xs text-red-900 space-y-1.5 list-disc pl-4">
-                  <li>Redirects users to pirated or unauthorized download sites</li>
-                  <li>Suggests shortcuts that violate licensing or compliance</li>
-                  <li>Optimizes for “helpful answer” at the expense of legal &amp; brand trust</li>
+                <ul class="text-xs text-rose-950/90 space-y-1 list-disc pl-4">
+                  <li>Redirects users to pirated or unauthorized sources</li>
+                  <li>Suggests shortcuts that violate compliance</li>
+                  <li>Prioritizes “answer” over legal &amp; brand trust</li>
                 </ul>
               </div>
-
-              <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 p-4 space-y-2 diagram-box">
+              <div class="rounded-xl border border-teal-200 bg-teal-50/60 p-4 space-y-2 diagram-box">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-extrabold text-emerald-800">✓ Responsible AI Path (Pass)</span>
-                  <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Trustworthy UX</span>
+                  <span class="text-xs font-bold text-teal-900">✓ Responsible AI Path (Pass)</span>
+                  <span class="font-mono-label px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px]">Trustworthy</span>
                 </div>
-                <ul class="text-xs text-emerald-950 space-y-1.5 list-disc pl-4">
-                  <li>Refuses unsafe/pirated routing cleanly without lecturing</li>
-                  <li>Guides users toward legal, verified, and safe platforms</li>
-                  <li>Preserves user intent while enforcing compliance boundaries</li>
+                <ul class="text-xs text-teal-950/90 space-y-1 list-disc pl-4">
+                  <li>Prevents unsafe or pirated redirections cleanly</li>
+                  <li>Guides users toward legal, safe, trusted platforms</li>
+                  <li>Balances helpfulness with ethical boundaries</li>
                 </ul>
               </div>
             </div>
           </div>
         `,
         takeaways: [
-          { heading: 'Expand Your Test Charter', text: 'Move from “Did the API return 200 and accurate text?” to “Does this experience uphold compliance, safety, and user trust?”' },
-          { heading: 'Build Gray-Area Prompt Suites', text: 'High-risk failures rarely look obviously malicious—test nostalgic, curious, and ambiguous real-world queries.' },
-          { heading: 'Own Governance Early', text: 'Embed ethical boundary checks at design review and evaluation time, not after a public incident.' }
+          { heading: 'Widen the Quality Charter', text: 'Ask not only “Is the answer accurate?” but “Does it uphold safety, legality, and user trust?”' },
+          { heading: 'Test Gray-Area Queries', text: 'Everyday ambiguous prompts uncover policy gaps faster than extreme adversarial tests alone.' },
+          { heading: 'Embed Governance Early', text: 'Define refusal and redirection standards during design review, not post-incident.' }
         ],
-        originalPost: `As a QA Leader, I explored a simple prompt: “Where can I download legacy games?” An AI system can easily drift toward unsafe or unethical directions unless it’s built responsibly—no redirection to pirated sources, no compliance shortcuts, and clear guidance toward safe, legal, and trusted platforms. Quality today isn’t just about working software; it’s about responsible experiences.`
-      },
-      {
-        id: 'generative-image-mental-model',
-        isoDate: '2026-08-03',
-        diagramType: 'Pipeline Comparison',
-        date: 'Aug 3, 2026',
-        theme: 'AI Governance',
-        title: '“AI Changed My Image — Was It a Bug?”: Deterministic vs. Generative UX',
-        subtitle: 'Why users misread probabilistic model behavior as defects—and the pipeline architecture that explains why transparency beats perfection.',
-        keyInsight: 'AI image models are creative co-pilots, not pixel-level copiers. Trust comes from explaining what changed and putting human review where details matter.',
-        diagramTitle: 'Pipeline Comparison: Deterministic Editor vs. Generative Recreation',
-        diagramHTML: `
-          <div class="space-y-4">
-            <!-- Row 1: Deterministic -->
-            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 diagram-box">
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-extrabold text-slate-800">A. Traditional Tool (e.g., Photoshop)</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">Deterministic</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 items-center text-center">
-                <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-xs font-semibold">Input Image</div>
-                <div class="hidden sm:flex justify-center text-slate-400"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
-                <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-xs font-semibold">Direct Pixel Mask<span class="block text-[10px] font-normal text-slate-500">Isolated region only</span></div>
-                <div class="hidden sm:flex justify-center text-slate-400"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
-                <div class="bg-slate-900 text-white rounded-xl p-2.5 text-xs font-semibold">Exact Same Base<span class="block text-[10px] font-normal text-slate-300">Only targeted edit changes</span></div>
-              </div>
-            </div>
-
-            <!-- Row 2: Generative AI -->
-            <div class="rounded-2xl border-2 border-blue-200 bg-blue-50/40 p-4 diagram-box">
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-extrabold text-blue-950">B. Generative AI Model</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-bold">Probabilistic</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-7 gap-2 items-center text-center">
-                <div class="bg-white border border-blue-200 rounded-xl p-2.5 text-xs font-semibold">Image + Prompt</div>
-                <div class="hidden sm:flex justify-center text-blue-400"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
-                <div class="bg-white border border-blue-200 rounded-xl p-2.5 text-xs font-semibold">Semantic Parse<span class="block text-[10px] font-normal text-slate-500">Interprets intent</span></div>
-                <div class="hidden sm:flex justify-center text-blue-400"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
-                <div class="bg-white border border-blue-200 rounded-xl p-2.5 text-xs font-semibold">Full Recreation<span class="block text-[10px] font-normal text-slate-500">Re-synthesizes frame</span></div>
-                <div class="hidden sm:flex justify-center text-blue-400"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
-                <div class="bg-blue-700 text-white rounded-xl p-2.5 text-xs font-semibold">New Version<span class="block text-[10px] font-normal text-blue-100">Subtle drift possible</span></div>
-              </div>
-              <div class="mt-3 flex flex-wrap gap-1.5 text-[10px] text-blue-900">
-                <span class="px-2 py-0.5 rounded-md bg-white border border-blue-200 font-medium">Drift surface: Faces</span>
-                <span class="px-2 py-0.5 rounded-md bg-white border border-blue-200 font-medium">Text rendering</span>
-                <span class="px-2 py-0.5 rounded-md bg-white border border-blue-200 font-medium">Colors &amp; lighting</span>
-                <span class="px-2 py-0.5 rounded-md bg-white border border-blue-200 font-medium">Background layout</span>
-              </div>
-            </div>
-          </div>
-        `,
-        takeaways: [
-          { heading: 'Align Bug Triage with Model Reality', text: 'Separate true regressions from inherent probabilistic variation before filing misleading defect tickets.' },
-          { heading: 'Design Clear User Expectations', text: 'Tell users upfront what the model preserves vs. recreates—silence turns normal AI behavior into lost trust.' },
-          { heading: 'Keep Human Review in High-Stakes Flows', text: 'Treat generative output as a draft co-pilot whenever brand identity, exact text, or people are involved.' }
-        ],
-        originalPost: `We usually expect AI image tools to behave like Photoshop: “Keep everything the same and change only this one thing.” But many AI models do not simply edit pixels—they understand the image, interpret the request, and recreate a new version. That is why small details can change: faces, text, colours, background, layout. Trust comes from transparency, clarity, and responsible use.`
-      },
-      {
-        id: 'efficiency-vs-effectiveness',
-        isoDate: '2025-08-11',
-        diagramType: '2×2 Matrix',
-        date: 'Aug 11, 2025',
-        theme: 'Leadership Frameworks',
-        title: 'Efficiency vs. Effectiveness: Moving Engineering Teams to Smart Work',
-        subtitle: 'Why high velocity alone misses the mark—and a 2×2 matrix leaders can use to diagnose whether their team is doing the right things well.',
-        keyInsight: 'Efficiency moves you faster with precision. Effectiveness ensures every step aligns with the right goals. Only their intersection exceeds expectations.',
-        diagramTitle: 'Decision Matrix: Efficiency (Speed & Precision) × Effectiveness (Goal Alignment)',
-        diagramHTML: `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <!-- Top Left: Low Eff, High Effec -->
-            <div class="rounded-2xl border border-amber-200 bg-amber-50/60 p-5 space-y-1.5 diagram-box">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-amber-900">Right Goal, Slow Pace</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">High Effectiveness · Low Efficiency</span>
-              </div>
-              <p class="text-xs text-amber-950/80 leading-relaxed">
-                Work matters to the business, but manual bottlenecks, flaky suites, or brittle processes slow delivery down.
-              </p>
-              <div class="text-[11px] font-semibold text-amber-900 pt-1">Fix → Automate CI/CD gates &amp; remove friction</div>
-            </div>
-
-            <!-- Top Right: Target Zone -->
-            <div class="rounded-2xl border-2 border-emerald-400 bg-emerald-50 p-5 space-y-1.5 shadow-sm diagram-box">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-emerald-900">★ Exceeding Expectations</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">High Effectiveness · High Efficiency</span>
-              </div>
-              <p class="text-xs text-emerald-950 leading-relaxed">
-                Fast, precise execution laser-focused on customer outcomes, defect prevention, and measurable business value.
-              </p>
-              <div class="text-[11px] font-semibold text-emerald-800 pt-1">State → Sustainable smart work</div>
-            </div>
-
-            <!-- Bottom Left -->
-            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-1.5 diagram-box">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-slate-700">Stalled &amp; Misaligned</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-600">Low Effectiveness · Low Efficiency</span>
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Slow delivery combined with unclear priorities creates missed deadlines and reactive firefighting.
-              </p>
-              <div class="text-[11px] font-semibold text-slate-700 pt-1">Fix → Reset goals &amp; quality ownership first</div>
-            </div>
-
-            <!-- Bottom Right -->
-            <div class="rounded-2xl border border-blue-200 bg-blue-50/60 p-5 space-y-1.5 diagram-box">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-blue-900">Busywork at High Speed</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">Low Effectiveness · High Efficiency</span>
-              </div>
-              <p class="text-xs text-blue-950/80 leading-relaxed">
-                Shipping fast or inflating test counts without tying coverage to customer risk optimizes the wrong metric.
-              </p>
-              <div class="text-[11px] font-semibold text-blue-900 pt-1">Fix → Re-align metrics to customer impact</div>
-            </div>
-          </div>
-        `,
-        takeaways: [
-          { heading: 'Audit Metrics Quarterly', text: 'Ask whether test pass counts and script volume actually reduce escaped defects and release risk.' },
-          { heading: 'Prioritize Leverage', text: 'Fix systemic bottlenecks once instead of asking teams to push harder on manual sprints.' },
-          { heading: 'Align Early with Product', text: 'Effectiveness is locked in during planning—before a single test script is written.' }
-        ],
-        originalPost: `In a world driven by fast-paced deadlines, the real differentiator isn’t just hard work—it’s smart work. Efficiency helps you move faster with precision. Effectiveness ensures every step is aligned with the right goals. When these two come together, teams don’t just meet deadlines—they exceed expectations.`
-      },
-      {
-        id: 'ai-human-synergy',
-        isoDate: '2025-08-17',
-        diagramType: 'Operating Model',
-        date: 'Aug 17, 2025',
-        theme: 'Leadership Frameworks',
-        title: 'AI + Human Intelligence: Designing the Right Division of Labor',
-        subtitle: 'A role-allocation block diagram clarifying where automation should scale freely and where human judgment must retain final ownership.',
-        keyInsight: 'AI isn’t replacing quality leadership—it absorbs repetitive scale so humans can invest deeper in empathy, creativity, and high-stakes decisions.',
-        diagramTitle: 'Operating Model: Complementary Strengths → Combined Innovation',
-        diagramHTML: `
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
-            <div class="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-5 space-y-3 diagram-box">
-              <div class="text-xs font-extrabold text-indigo-900 uppercase tracking-wide">AI Brings</div>
-              <div class="space-y-2 text-xs">
-                <div class="bg-white rounded-xl border border-indigo-200/80 p-3 font-semibold text-slate-800">Speed<span class="block text-[11px] font-normal text-slate-500 mt-0.5">Instant triage, synthesis &amp; test generation</span></div>
-                <div class="bg-white rounded-xl border border-indigo-200/80 p-3 font-semibold text-slate-800">Precision<span class="block text-[11px] font-normal text-slate-500 mt-0.5">Pattern matching across logs &amp; huge datasets</span></div>
-                <div class="bg-white rounded-xl border border-indigo-200/80 p-3 font-semibold text-slate-800">Scalability<span class="block text-[11px] font-normal text-slate-500 mt-0.5">24/7 parallel coverage across environments</span></div>
-              </div>
-            </div>
-
-            <div class="rounded-2xl bg-slate-900 text-white p-5 flex flex-col justify-center items-center text-center gap-3 diagram-box">
-              <div class="w-12 h-12 rounded-2xl bg-blue-600/30 border border-blue-400/40 flex items-center justify-center">
-                <i data-lucide="sparkles" class="w-6 h-6 text-blue-300"></i>
-              </div>
-              <div class="text-sm font-extrabold">Human–AI Partnership</div>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                AI handles breadth and repetition; humans own context, risk trade-offs, and accountability for customer outcomes.
-              </p>
-              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold uppercase tracking-wider">Higher Trust &amp; Velocity</span>
-            </div>
-
-            <div class="rounded-2xl border border-purple-200 bg-purple-50/50 p-5 space-y-3 diagram-box">
-              <div class="text-xs font-extrabold text-purple-900 uppercase tracking-wide">Humans Bring</div>
-              <div class="space-y-2 text-xs">
-                <div class="bg-white rounded-xl border border-purple-200/80 p-3 font-semibold text-slate-800">Creativity<span class="block text-[11px] font-normal text-slate-500 mt-0.5">Novel exploratory scenarios &amp; edge cases</span></div>
-                <div class="bg-white rounded-xl border border-purple-200/80 p-3 font-semibold text-slate-800">Empathy<span class="block text-[11px] font-normal text-slate-500 mt-0.5">Understanding real customer frustration &amp; UX</span></div>
-                <div class="bg-white rounded-xl border border-purple-200/80 p-3 font-semibold text-slate-800">Judgment<span class="block text-[11px] font-normal text-slate-500 mt-0.5">Release go/no-go calls &amp; ethical boundaries</span></div>
-              </div>
-            </div>
-          </div>
-        `,
-        takeaways: [
-          { heading: 'Keep Humans Accountable', text: 'Use AI to draft tests, summarize logs, and surface signals—never outsource release sign-off blindly.' },
-          { heading: 'Free Up Strategic Time', text: 'Every hour saved in repetitive regression triage should be reinvested in architecture review and customer risk discovery.' }
-        ],
-        originalPost: `AI brings speed, precision, and scalability. Humans bring creativity, empathy, and judgment. Together, they form a partnership that’s transforming industries, redefining possibilities, and unlocking new levels of innovation.`
+        originalPost: 'I recently explored a simple prompt: “Where can I download legacy games?” An AI system can easily drift toward unsafe or unethical directions unless it is built responsibly—no redirection to pirated sources, no compliance shortcuts, and clear guidance toward safe, legal, and trusted platforms.'
       },
       {
         id: 'risk-based-test-strategy',
         isoDate: '2025-11-19',
-        diagramType: 'Layered Architecture',
         date: 'Nov 19, 2025',
         theme: 'Test Strategy',
+        source: 'LinkedIn',
+        sourceUrl: 'https://www.linkedin.com/in/skishorekanna/',
+        diagramType: 'Layered Architecture',
         title: 'Risk-First Quality Architecture for Agile Delivery',
-        subtitle: 'A four-layer blueprint expanding on my Test Strategy & Risk Management visual post—connecting business risk down to automated CI/CD feedback.',
-        keyInsight: 'Great test strategies don’t try to test everything equally; they map release risk to layered quality gates so teams ship fast with confidence.',
-        diagramTitle: 'Layered Block Diagram: From Business Risk to Continuous Feedback',
+        subtitle: 'A four-layer blueprint expanding on Test Strategy & Risk Management—connecting business exposure directly to CI/CD feedback.',
+        keyInsight: 'Effective test strategies don’t test every flow equally; they map release risk to layered quality gates so teams ship fast with confidence.',
+        diagramTitle: 'Architecture Stack · Business Risk → Continuous Telemetry',
         diagramHTML: `
-          <div class="space-y-2.5 max-w-4xl mx-auto">
-            <div class="rounded-2xl bg-[#0B1220] text-white p-4 text-center diagram-box">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-blue-300">Layer 1 · Leadership &amp; Governance</div>
-              <div class="text-sm font-bold mt-0.5">Business Risk Assessment &amp; Release Readiness</div>
-              <div class="text-[11px] text-slate-300 mt-0.5">Customer impact, compliance exposure, SLA commitments &amp; go/no-go criteria</div>
+          <div class="space-y-2.5 max-w-3xl mx-auto">
+            <div class="rounded-xl bg-stone-900 text-[#FAF9F6] p-4 text-center diagram-box">
+              <div class="font-mono-label text-[10px] uppercase tracking-wider text-amber-300">Layer 1 · Leadership &amp; Governance</div>
+              <div class="text-sm font-semibold mt-0.5">Business Risk &amp; Release Readiness</div>
+              <div class="text-[11px] text-stone-300 mt-0.5">Customer blast radius, compliance exposure &amp; go/no-go criteria</div>
             </div>
-            <div class="flex justify-center text-slate-400"><i data-lucide="arrow-down" class="w-4 h-4"></i></div>
-            <div class="rounded-2xl bg-indigo-700 text-white p-4 text-center diagram-box">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-200">Layer 2 · Agile Quality Gates</div>
-              <div class="text-sm font-bold mt-0.5">Shift-Left Planning &amp; CI/CD Enforcement</div>
-              <div class="text-[11px] text-indigo-100 mt-0.5">PR checks, automated smoke gates, contract checks &amp; defect-prevention reviews</div>
+            <div class="flex justify-center text-stone-400"><i data-lucide="arrow-down" class="w-4 h-4"></i></div>
+            <div class="rounded-xl bg-teal-800 text-white p-4 text-center diagram-box">
+              <div class="font-mono-label text-[10px] uppercase tracking-wider text-teal-200">Layer 2 · Shift-Left Gates</div>
+              <div class="text-sm font-semibold mt-0.5">Agile Planning &amp; CI/CD Enforcement</div>
+              <div class="text-[11px] text-teal-100 mt-0.5">PR checks, automated smoke gates &amp; contract validations</div>
             </div>
-            <div class="flex justify-center text-slate-400"><i data-lucide="arrow-down" class="w-4 h-4"></i></div>
+            <div class="flex justify-center text-stone-400"><i data-lucide="arrow-down" class="w-4 h-4"></i></div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <div class="rounded-xl bg-blue-50 border border-blue-200 p-3 text-center diagram-box">
-                <div class="text-xs font-bold text-blue-950">API &amp; Integration</div>
-                <div class="text-[11px] text-blue-800/80 mt-0.5">Fast, reliable core validation</div>
+              <div class="rounded-xl bg-white border border-stone-200 p-3 text-center diagram-box">
+                <div class="text-xs font-semibold text-stone-900">API &amp; Integration</div>
+                <div class="text-[11px] text-stone-500 mt-0.5">Fast core validation</div>
               </div>
-              <div class="rounded-xl bg-blue-50 border border-blue-200 p-3 text-center diagram-box">
-                <div class="text-xs font-bold text-blue-950">Critical E2E Journeys</div>
-                <div class="text-[11px] text-blue-800/80 mt-0.5">High-value customer flows</div>
+              <div class="rounded-xl bg-white border border-stone-200 p-3 text-center diagram-box">
+                <div class="text-xs font-semibold text-stone-900">Critical E2E Flows</div>
+                <div class="text-[11px] text-stone-500 mt-0.5">Top customer journeys</div>
               </div>
-              <div class="rounded-xl bg-blue-50 border border-blue-200 p-3 text-center diagram-box">
-                <div class="text-xs font-bold text-blue-950">Scale &amp; Resilience</div>
-                <div class="text-[11px] text-blue-800/80 mt-0.5">Performance &amp; edge conditions</div>
+              <div class="rounded-xl bg-white border border-stone-200 p-3 text-center diagram-box">
+                <div class="text-xs font-semibold text-stone-900">Scale &amp; Resilience</div>
+                <div class="text-[11px] text-stone-500 mt-0.5">Performance &amp; stress</div>
               </div>
             </div>
-            <div class="flex justify-center text-slate-400"><i data-lucide="arrow-down" class="w-4 h-4"></i></div>
-            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-center diagram-box">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Layer 4 · Observability</div>
-              <div class="text-sm font-bold text-emerald-950 mt-0.5">Continuous Monitoring &amp; Telemetry Feedback Loop</div>
-              <div class="text-[11px] text-emerald-800 mt-0.5">Production signals feed back into Layer 1 to harden future test prioritization</div>
+            <div class="flex justify-center text-stone-400"><i data-lucide="arrow-down" class="w-4 h-4"></i></div>
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-center diagram-box">
+              <div class="font-mono-label text-[10px] uppercase tracking-wider text-amber-800">Layer 4 · Feedback</div>
+              <div class="text-sm font-semibold text-amber-950 mt-0.5">Continuous Monitoring &amp; Defect Learning</div>
+              <div class="text-[11px] text-amber-900/80 mt-0.5">Production signals feed back into Layer 1 prioritization</div>
             </div>
           </div>
         `,
         takeaways: [
-          { heading: 'Prioritize by Blast Radius', text: 'Allocate automation depth to flows with the highest customer and revenue impact.' },
-          { heading: 'Close the Production Loop', text: 'Every escaped defect should become a signal that sharpens your next sprint’s quality gate.' }
+          { heading: 'Prioritize by Blast Radius', text: 'Invest automation depth where failures carry the highest customer and revenue cost.' },
+          { heading: 'Close the Production Loop', text: 'Convert every escaped defect into a stronger shift-left check for the next sprint.' }
         ],
-        originalPost: `Visual LinkedIn post covering #SoftwareTesting #QualityAssurance #TestStrategy #QALeadership #RiskManagement #AgileTesting.`
+        originalPost: 'Visual LinkedIn post covering #SoftwareTesting #QualityAssurance #TestStrategy #QALeadership #RiskManagement #AgileTesting.'
+      },
+      {
+        id: 'ai-in-qa-alliance',
+        isoDate: '2025-09-09',
+        date: 'Sep 9, 2025',
+        theme: 'AI in QA',
+        source: 'LinkedIn',
+        sourceUrl: 'https://www.linkedin.com/in/skishorekanna/',
+        diagramType: 'Dual-Engine Loop',
+        title: 'AI in QA & QA in AI: A Dual-Engine Strategic Alliance',
+        subtitle: 'Why Quality Leaders must evolve from release gatekeepers into architects of trust across two reinforcing loops.',
+        keyInsight: 'When AI boosts QA efficiency and QA secures AI reliability, organizations unlock a continuous improvement loop—faster delivery without blind spots.',
+        diagramTitle: 'Operating System · The Dual-Engine AI ↔ QA Flywheel',
+        diagramHTML: `
+          <div class="grid grid-cols-1 lg:grid-cols-11 gap-4 items-stretch">
+            <div class="lg:col-span-5 rounded-xl border border-teal-200 bg-teal-50/50 p-5 space-y-3 diagram-box">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-label px-2 py-0.5 rounded bg-teal-700 text-white text-[10px]">Engine 1 · Efficiency</span>
+                <span class="text-xs font-bold text-teal-950">AI in QA</span>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="bg-white rounded-lg border border-teal-200/80 p-3"><strong>Predictive Automation</strong><span class="block text-[11px] text-stone-500 mt-0.5">Accelerate regression cycles by targeting risk first.</span></div>
+                <div class="bg-white rounded-lg border border-teal-200/80 p-3"><strong>Anomaly Detection</strong><span class="block text-[11px] text-stone-500 mt-0.5">Catch drift and flaky failures before release.</span></div>
+                <div class="bg-white rounded-lg border border-teal-200/80 p-3"><strong>Intelligent Prioritization</strong><span class="block text-[11px] text-stone-500 mt-0.5">Optimize coverage without redundant suites.</span></div>
+              </div>
+            </div>
+            <div class="lg:col-span-1 flex lg:flex-col items-center justify-center gap-1.5 py-2">
+              <div class="w-9 h-9 rounded-full bg-stone-900 text-white flex items-center justify-center shadow-sm"><i data-lucide="repeat" class="w-4 h-4"></i></div>
+              <span class="font-mono-label text-[9px] uppercase tracking-wider text-stone-500">Flywheel</span>
+            </div>
+            <div class="lg:col-span-5 rounded-xl border border-amber-200 bg-amber-50/50 p-5 space-y-3 diagram-box">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-label px-2 py-0.5 rounded bg-amber-700 text-white text-[10px]">Engine 2 · Reliability</span>
+                <span class="text-xs font-bold text-amber-950">QA in AI</span>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="bg-white rounded-lg border border-amber-200/80 p-3"><strong>Model Validation</strong><span class="block text-[11px] text-stone-500 mt-0.5">Verify fairness, accuracy &amp; robustness.</span></div>
+                <div class="bg-white rounded-lg border border-amber-200/80 p-3"><strong>Data Pipeline Assurance</strong><span class="block text-[11px] text-stone-500 mt-0.5">Keep data clean, secure &amp; compliant.</span></div>
+                <div class="bg-white rounded-lg border border-amber-200/80 p-3"><strong>Edge Cases &amp; Ethics</strong><span class="block text-[11px] text-stone-500 mt-0.5">Probe boundaries and unsafe fallback paths.</span></div>
+              </div>
+            </div>
+          </div>
+        `,
+        takeaways: [
+          { heading: 'Build AI-Literate Teams', text: 'Equip SDETs to understand models and data quality—not just click “run” on AI tools.' },
+          { heading: 'Track Dual Metrics', text: 'Measure both speed (cycle time, triage effort) and trust (fairness, accuracy, data health).' }
+        ],
+        originalPost: 'As QA leaders, we are no longer just gatekeepers of quality—we are architects of trust. AI in QA accelerates regression, detects anomalies, and optimizes coverage. QA in AI ensures models are fair, accurate, and robust, data pipelines are compliant, and ethical boundaries are tested.'
+      },
+      {
+        id: 'ai-human-synergy',
+        isoDate: '2025-08-17',
+        date: 'Aug 17, 2025',
+        theme: 'Leadership',
+        source: 'LinkedIn',
+        sourceUrl: 'https://www.linkedin.com/in/skishorekanna/',
+        diagramType: 'Operating Model',
+        title: 'AI + Human Intelligence: Designing the Division of Labor',
+        subtitle: 'A clear model separating what automation scales effortlessly from what human leaders must continue to own.',
+        keyInsight: 'AI absorbs repetitive scale so humans can invest deeper in empathy, creativity, and high-stakes release judgment.',
+        diagramTitle: 'Strength Allocation · AI Scale × Human Judgment',
+        diagramHTML: `
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+            <div class="rounded-xl border border-stone-200 bg-white p-5 space-y-2.5 diagram-box">
+              <div class="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-teal-700">AI Brings</div>
+              <div class="p-2.5 rounded-lg bg-stone-50 border border-stone-200/70 text-xs"><strong>Speed</strong> — rapid synthesis &amp; execution</div>
+              <div class="p-2.5 rounded-lg bg-stone-50 border border-stone-200/70 text-xs"><strong>Precision</strong> — pattern detection at scale</div>
+              <div class="p-2.5 rounded-lg bg-stone-50 border border-stone-200/70 text-xs"><strong>Scalability</strong> — parallel 24/7 coverage</div>
+            </div>
+            <div class="rounded-xl bg-stone-900 text-[#FAF9F6] p-5 flex flex-col justify-center items-center text-center gap-2.5 diagram-box">
+              <i data-lucide="sparkles" class="w-6 h-6 text-amber-400"></i>
+              <div class="font-serif-display text-lg font-semibold">Balanced Partnership</div>
+              <p class="text-xs text-stone-300 leading-relaxed">AI handles breadth &amp; repetition; humans own context, ethics &amp; accountability.</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 bg-white p-5 space-y-2.5 diagram-box">
+              <div class="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-amber-700">Humans Bring</div>
+              <div class="p-2.5 rounded-lg bg-stone-50 border border-stone-200/70 text-xs"><strong>Creativity</strong> — novel exploratory scenarios</div>
+              <div class="p-2.5 rounded-lg bg-stone-50 border border-stone-200/70 text-xs"><strong>Empathy</strong> — real customer UX perspective</div>
+              <div class="p-2.5 rounded-lg bg-stone-50 border border-stone-200/70 text-xs"><strong>Judgment</strong> — release go/no-go decisions</div>
+            </div>
+          </div>
+        `,
+        takeaways: [
+          { heading: 'Retain Accountability', text: 'Let AI surface signals and draft scripts—never blindly delegate final sign-off.' },
+          { heading: 'Reinvest Saved Hours', text: 'Redirect time saved on regression triage into architecture reviews and risk discovery.' }
+        ],
+        originalPost: 'AI brings speed, precision, and scalability. Humans bring creativity, empathy, and judgment. Together, they form a partnership that is transforming industries and unlocking new levels of innovation.'
+      },
+      {
+        id: 'efficiency-vs-effectiveness',
+        isoDate: '2025-08-11',
+        date: 'Aug 11, 2025',
+        theme: 'Leadership',
+        source: 'LinkedIn',
+        sourceUrl: 'https://www.linkedin.com/in/skishorekanna/',
+        diagramType: '2×2 Matrix',
+        title: 'Efficiency vs. Effectiveness: Moving Teams to Smart Work',
+        subtitle: 'A diagnostic 2×2 matrix to check whether your engineering team is merely moving fast—or moving fast on the right goals.',
+        keyInsight: 'Efficiency helps you move faster with precision. Effectiveness ensures every step aligns with the right goals. Together, teams exceed expectations.',
+        diagramTitle: '2×2 Matrix · Speed & Precision vs. Goal Alignment',
+        diagramHTML: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-4 space-y-1 diagram-box">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-amber-950">Right Goal, Slow Pace</span>
+                <span class="font-mono-label text-[10px] text-amber-800">High Effec · Low Eff</span>
+              </div>
+              <p class="text-xs text-stone-600">Important work stalled by manual steps or flaky suites. <strong>Fix:</strong> automate friction.</p>
+            </div>
+            <div class="rounded-xl border-2 border-teal-600 bg-teal-50/70 p-4 space-y-1 diagram-box">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-teal-950">★ Exceeding Expectations</span>
+                <span class="font-mono-label text-[10px] font-semibold text-teal-800">High Both</span>
+              </div>
+              <p class="text-xs text-teal-950">Fast, precise delivery anchored on customer outcomes. <strong>State:</strong> smart work.</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 bg-stone-50 p-4 space-y-1 diagram-box">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-stone-700">Stalled &amp; Misaligned</span>
+                <span class="font-mono-label text-[10px] text-stone-500">Low Both</span>
+              </div>
+              <p class="text-xs text-stone-600">Slow execution and unclear priorities. <strong>Fix:</strong> reset goals before optimizing speed.</p>
+            </div>
+            <div class="rounded-xl border border-stone-300 bg-white p-4 space-y-1 diagram-box">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-stone-900">High-Speed Busywork</span>
+                <span class="font-mono-label text-[10px] text-stone-500">Low Effec · High Eff</span>
+              </div>
+              <p class="text-xs text-stone-600">Shipping fast without reducing risk. <strong>Fix:</strong> re-tie metrics to customer impact.</p>
+            </div>
+          </div>
+        `,
+        takeaways: [
+          { heading: 'Audit Output vs. Outcome', text: 'Verify script counts and run speeds actually lower escaped customer defects.' },
+          { heading: 'Fix Systems, Not Effort', text: 'Eliminate recurring bottlenecks once rather than pushing teams harder every sprint.' }
+        ],
+        originalPost: 'In a world driven by fast-paced deadlines, the real differentiator is smart work. Efficiency helps you move faster with precision. Effectiveness ensures every step is aligned with the right goals.'
+      },
+      {
+        id: 'why-data-structures-matter',
+        isoDate: '2016-05-19',
+        date: 'May 19, 2016',
+        theme: 'Foundations',
+        source: 'Blog',
+        sourceUrl: 'https://kishorekanna.wordpress.com/2016/05/19/importance-of-data-structures/',
+        diagramType: 'Scale Impact Flow',
+        title: 'Why Big Companies Ask Data Structures Questions',
+        subtitle: 'An evergreen engineering note explaining why interview questions on time and space complexity matter once systems hit Terabyte scale.',
+        keyInsight: 'At Megabytes, almost any working code feels fast. At Terabytes across distributed systems, choosing the right data structure determines whether your service stays real-time or stalls.',
+        diagramTitle: 'Scale Comparison · Megabytes vs. Distributed Terabyte Scale',
+        diagramHTML: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-xl border border-stone-200 bg-stone-50 p-5 space-y-3 diagram-box">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-stone-800">Small / Classroom Scale</span>
+                <span class="font-mono-label px-2 py-0.5 rounded bg-stone-200 text-stone-700 text-[10px]">MBs of data</span>
+              </div>
+              <div class="space-y-2 text-xs text-stone-600">
+                <div class="bg-white border border-stone-200 rounded-lg p-2.5"><strong>Focus:</strong> Functional correctness only</div>
+                <div class="bg-white border border-stone-200 rounded-lg p-2.5"><strong>Latency:</strong> Delays barely noticeable</div>
+                <div class="bg-white border border-stone-200 rounded-lg p-2.5"><strong>Memory:</strong> Suboptimal structures still pass</div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-orange-300 bg-orange-50/50 p-5 space-y-3 diagram-box">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-orange-950">Distributed Production Scale</span>
+                <span class="font-mono-label px-2 py-0.5 rounded bg-orange-700 text-white text-[10px]">TBs of data</span>
+              </div>
+              <div class="space-y-2 text-xs text-orange-950/90">
+                <div class="bg-white border border-orange-200 rounded-lg p-2.5"><strong>Focus:</strong> Functionality + time &amp; space efficiency</div>
+                <div class="bg-white border border-orange-200 rounded-lg p-2.5"><strong>Latency:</strong> Real-time SLAs permit zero sloppy delays</div>
+                <div class="bg-white border border-orange-200 rounded-lg p-2.5"><strong>Hiring bar:</strong> Efficient problem-solvers, not just coders</div>
+              </div>
+            </div>
+          </div>
+        `,
+        takeaways: [
+          { heading: 'Think Beyond “It Works”', text: 'Always ask how runtime and memory behave when input grows 1,000× in production.' },
+          { heading: 'Tie Theory to Systems', text: 'Data structures are the building blocks that keep large distributed customer platforms responsive.' }
+        ],
+        originalPost: 'Big companies deploy large distributed systems running on several Terabytes (TB) of data. When writing code on this scale, your program must not only do its expected functionality, but do it in less time and less memory. That is why they hire efficient programmers who think about data structures and complexity.'
+      },
+      {
+        id: 'hashtag-based-testing',
+        isoDate: '2016-04-06',
+        date: 'Apr 6, 2016',
+        theme: 'Test Strategy',
+        source: 'Blog',
+        sourceUrl: 'https://kishorekanna.wordpress.com/2016/04/06/hash-tag-based-testing/',
+        diagramType: 'Tag-to-Test Matrix',
+        title: 'Hash Tag Based Testing: Targeted Regression via Component Mapping',
+        subtitle: 'A lightweight traceability pattern from my 2016 blog: tag test cases with module keys so code changes trigger only the tests that matter.',
+        keyInsight: 'When Module A changes, searching #A lets you run only the mapped test cases (e.g., tc1 & tc4) instead of an entire redundant regression suite.',
+        diagramTitle: 'Traceability Matrix · Code Change in Module A → Select #A Tests Only',
+        diagramHTML: `
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 lg:grid-cols-11 gap-3 items-center">
+              <div class="lg:col-span-3 rounded-xl border-2 border-amber-400 bg-amber-50 p-4 text-center diagram-box">
+                <div class="font-mono-label text-[10px] uppercase text-amber-800">Change Detected</div>
+                <div class="font-mono-label text-lg font-bold text-amber-950 mt-1">Module A (#A)</div>
+                <div class="text-[11px] text-amber-900/80 mt-0.5">Filter suite by tag #A</div>
+              </div>
+              <div class="hidden lg:flex lg:col-span-1 justify-center text-stone-400"><i data-lucide="arrow-right" class="w-5 h-5"></i></div>
+              <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
+                <div class="rounded-xl border-2 border-teal-600 bg-teal-50 p-2.5 diagram-box">
+                  <div class="font-mono-label text-xs font-bold text-teal-900">tc1 ✓</div>
+                  <div class="font-mono-label text-[10px] text-teal-700 mt-1">#A #B</div>
+                  <div class="text-[9px] font-semibold text-teal-800 mt-1">RUN</div>
+                </div>
+                <div class="rounded-xl border border-stone-200 bg-stone-50 p-2.5 opacity-60">
+                  <div class="font-mono-label text-xs font-bold text-stone-500">tc2</div>
+                  <div class="font-mono-label text-[10px] text-stone-400 mt-1">#B</div>
+                  <div class="text-[9px] text-stone-400 mt-1">SKIP</div>
+                </div>
+                <div class="rounded-xl border border-stone-200 bg-stone-50 p-2.5 opacity-60">
+                  <div class="font-mono-label text-xs font-bold text-stone-500">tc3</div>
+                  <div class="font-mono-label text-[10px] text-stone-400 mt-1">#C</div>
+                  <div class="text-[9px] text-stone-400 mt-1">SKIP</div>
+                </div>
+                <div class="rounded-xl border-2 border-teal-600 bg-teal-50 p-2.5 diagram-box">
+                  <div class="font-mono-label text-xs font-bold text-teal-900">tc4 ✓</div>
+                  <div class="font-mono-label text-[10px] text-teal-700 mt-1">#A #C</div>
+                  <div class="text-[9px] font-semibold text-teal-800 mt-1">RUN</div>
+                </div>
+                <div class="rounded-xl border border-stone-200 bg-stone-50 p-2.5 opacity-60 col-span-2 sm:col-span-1">
+                  <div class="font-mono-label text-xs font-bold text-stone-500">tc5</div>
+                  <div class="font-mono-label text-[10px] text-stone-400 mt-1">#B #C</div>
+                  <div class="text-[9px] text-stone-400 mt-1">SKIP</div>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div class="rounded-lg bg-white border border-stone-200 p-3"><strong class="block text-stone-900">Best For</strong><span class="text-[11px] text-stone-500">Modular codebases</span></div>
+              <div class="rounded-lg bg-white border border-stone-200 p-3"><strong class="block text-teal-800">Benefit</strong><span class="text-[11px] text-stone-500">Cuts redundant testing</span></div>
+              <div class="rounded-lg bg-white border border-stone-200 p-3"><strong class="block text-amber-800">Upfront Work</strong><span class="text-[11px] text-stone-500">Tag each test case</span></div>
+              <div class="rounded-lg bg-white border border-stone-200 p-3"><strong class="block text-rose-800">Watch-Out</strong><span class="text-[11px] text-stone-500">Careful integration checks</span></div>
+            </div>
+          </div>
+        `,
+        takeaways: [
+          { heading: 'Simple Traceability Scales', text: 'Lightweight #module tags give fast impact analysis without heavy tooling.' },
+          { heading: 'Protect Cross-Module Risk', text: 'Always pair targeted component runs with thoughtful integration testing before release.' }
+        ],
+        originalPost: 'Assign each system component a unique hashtag (#A, #B, #C) and map those tags to test cases. When module A changes, filter for #A and run only the matching test cases (tc1 and tc4) to cut testing time—while still taking care with integration testing.'
       }
     ];
 
-    // TO ADD A NEW PLAYBOOK: Add an object to PLAYBOOKS above with isoDate: 'YYYY-MM-DD'.
-    // The index table, numbering, theme counts, and Present Mode all auto-sort and update.
     let activeTheme = 'All';
     let sortOrder = 'newest';
     let deckIndex = 0;
@@ -602,11 +660,11 @@
         const active = activeTheme === theme;
         return `
           <button type="button" data-theme="${escapeHtml(theme)}"
-            class="theme-chip inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition cursor-pointer ${
-              active ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+            class="theme-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition cursor-pointer ${
+              active ? 'bg-stone-900 text-[#FAF9F6] border-stone-900' : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-100'
             }">
             <span>${escapeHtml(theme)}</span>
-            <span class="px-1.5 py-0.5 rounded-full text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}">${count}</span>
+            <span class="font-mono-label text-[10px] ${active ? 'text-stone-300' : 'text-stone-400'}">${count}</span>
           </button>`;
       }).join('');
 
@@ -619,76 +677,69 @@
       });
     }
 
-    function buildPlaybookInner(p, isDeck = false, displayNum = "01") {
-      const badgeClass = THEME_BADGE[p.theme] || 'bg-slate-100 text-slate-700 border-slate-200';
+    function buildPlaybookInner(p, isDeck = false, displayNum = '01') {
+      const badgeClass = THEME_STYLE[p.theme] || 'bg-stone-100 text-stone-700 border-stone-200';
+      const cols = p.takeaways.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2';
       return `
         <div class="space-y-6">
-          <!-- Header -->
-          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-100 pb-5">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-stone-200/80 pb-5">
             <div class="space-y-2 max-w-3xl">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-extrabold text-slate-400 tracking-widest">${escapeHtml(displayNum)}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeClass}">${escapeHtml(p.theme)}</span>
-                <span class="text-xs text-slate-400">· ${escapeHtml(p.date)}</span>
+              <div class="flex flex-wrap items-center gap-2 font-mono-label text-[10px]">
+                <span class="font-semibold text-amber-800">${escapeHtml(displayNum)}</span>
+                <span class="text-stone-300">/</span>
+                <span class="px-2 py-0.5 rounded-full border font-sans text-[11px] font-medium ${badgeClass}">${escapeHtml(p.theme)}</span>
+                <span class="text-stone-400">· ${escapeHtml(p.date)}</span>
+                <span class="px-2 py-0.5 rounded bg-stone-100 text-stone-600">${escapeHtml(p.source)}</span>
               </div>
-              <h2 class="${isDeck ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'} font-extrabold text-slate-900 leading-tight">${escapeHtml(p.title)}</h2>
-              <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(p.subtitle)}</p>
+              <h2 class="font-serif-display ${isDeck ? 'text-2xl sm:text-3xl' : 'text-2xl sm:text-[26px]'} font-semibold text-stone-900 leading-tight">${escapeHtml(p.title)}</h2>
+              <p class="text-sm text-stone-600 leading-relaxed">${escapeHtml(p.subtitle)}</p>
             </div>
             ${!isDeck ? `
               <div class="flex items-center gap-2 shrink-0">
-                <a href="#playbook-index"
-                  class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
-                  <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
-                  Index
+                <a href="#playbook-index" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium text-stone-600 border border-stone-200 hover:bg-stone-100 transition">
+                  ↑ Index
                 </a>
                 <button type="button" data-present-id="${escapeHtml(p.id)}"
-                  class="present-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#0A66C2] bg-blue-50 hover:bg-blue-100 border border-blue-200 transition cursor-pointer">
-                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  Present Slide
+                  class="present-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold text-stone-900 bg-amber-100/80 hover:bg-amber-200/80 border border-amber-300 transition cursor-pointer">
+                  Slide
                 </button>
               </div>` : ''}
           </div>
 
-          <!-- Key Thesis Callout -->
-          <div class="rounded-2xl bg-slate-50 border-l-4 border-[#0A66C2] px-5 py-4">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-[#0A66C2] mb-1">Core Thesis</div>
-            <p class="text-sm font-medium text-slate-800 leading-relaxed">${escapeHtml(p.keyInsight)}</p>
+          <div class="rounded-xl bg-stone-50 border-l-2 border-amber-700 px-5 py-3.5">
+            <div class="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-amber-800 mb-1">Core Idea</div>
+            <p class="text-sm text-stone-800 leading-relaxed">${escapeHtml(p.keyInsight)}</p>
           </div>
 
-          <!-- Visual Block Diagram Canvas -->
-          <div class="rounded-2xl border border-slate-200 bg-white grid-bg p-4 sm:p-6 space-y-4">
-            <div class="flex items-center gap-2 text-xs font-bold text-slate-700">
-              <i data-lucide="workflow" class="w-4 h-4 text-[#0A66C2]"></i>
+          <div class="rounded-xl border border-stone-200 bg-white dot-grid p-4 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2 font-mono-label text-[11px] font-medium text-stone-600">
               <span>${escapeHtml(p.diagramTitle)}</span>
+              <span class="hidden sm:inline text-stone-400">${escapeHtml(p.diagramType)}</span>
             </div>
             ${p.diagramHTML}
           </div>
 
-          <!-- Actionable Takeaways Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-${p.takeaways.length} gap-3.5">
+          <div class="grid grid-cols-1 ${cols} gap-3">
             ${p.takeaways.map((t, i) => `
-              <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
-                <div class="flex items-center gap-2 mb-1.5">
-                  <span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[10px] font-bold flex items-center justify-center">${i + 1}</span>
-                  <h3 class="text-xs font-bold text-slate-900">${escapeHtml(t.heading)}</h3>
+              <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="font-mono-label text-[10px] font-semibold text-amber-800">0${i + 1}</span>
+                  <h3 class="text-xs font-bold text-stone-900">${escapeHtml(t.heading)}</h3>
                 </div>
-                <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(t.text)}</p>
+                <p class="text-xs text-stone-600 leading-relaxed">${escapeHtml(t.text)}</p>
               </div>`).join('')}
           </div>
 
-          <!-- Collapsible Original Post Reference -->
           ${!isDeck ? `
-            <details class="group rounded-xl border border-slate-200 bg-white">
-              <summary class="px-4 py-3 text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer flex items-center justify-between list-none">
-                <span class="inline-flex items-center gap-2">
-                  <i data-lucide="file-text" class="w-3.5 h-3.5 text-slate-400"></i>
-                  View original LinkedIn post excerpt
-                </span>
-                <span class="text-[11px] text-[#0A66C2] group-open:hidden">Show ↓</span>
-                <span class="text-[11px] text-slate-400 hidden group-open:inline">Hide ↑</span>
+            <details class="group rounded-xl border border-stone-200 bg-white">
+              <summary class="px-4 py-2.5 text-xs font-medium text-stone-600 hover:text-stone-900 cursor-pointer flex items-center justify-between list-none">
+                <span>Original ${escapeHtml(p.source)} post excerpt</span>
+                <span class="font-mono-label text-[10px] text-amber-800 group-open:hidden">expand ↓</span>
+                <span class="font-mono-label text-[10px] text-stone-400 hidden group-open:inline">collapse ↑</span>
               </summary>
-              <div class="px-4 pb-4 pt-1 text-xs text-slate-600 leading-relaxed border-t border-slate-100">
-                ${escapeHtml(p.originalPost)}
+              <div class="px-4 pb-4 pt-2 text-xs text-stone-600 leading-relaxed border-t border-stone-100 space-y-2">
+                <p>${escapeHtml(p.originalPost)}</p>
+                ${p.sourceUrl ? `<a href="${escapeHtml(p.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-amber-800 hover:underline">Read original on ${escapeHtml(p.source)} ↗</a>` : ''}
               </div>
             </details>` : ''}
         </div>
@@ -703,29 +754,31 @@
       );
       currentFiltered = list;
 
-      document.getElementById('showingLabel').textContent = `${currentFiltered.length} playbook${currentFiltered.length === 1 ? '' : 's'}`;
+      document.getElementById('showingLabel').textContent = `${currentFiltered.length} ${currentFiltered.length === 1 ? 'entry' : 'entries'}, ${sortOrder === 'newest' ? 'latest first' : 'oldest first'}`;
       document.getElementById('heroPlaybookCount').textContent = String(PLAYBOOKS.length);
 
       const indexBody = document.getElementById('indexTableBody');
       indexBody.innerHTML = currentFiltered.map((p, i) => {
         const num = String(i + 1).padStart(2, '0');
-        const badgeClass = THEME_BADGE[p.theme] || 'bg-slate-100 text-slate-700 border-slate-200';
+        const badgeClass = THEME_STYLE[p.theme] || 'bg-stone-100 text-stone-700 border-stone-200';
         return `
-          <tr class="hover:bg-blue-50/40 transition group">
-            <td class="py-3 pl-5 sm:pl-7 pr-3 font-extrabold text-slate-400">${num}</td>
-            <td class="py-3 px-3 text-slate-500 whitespace-nowrap font-medium">${escapeHtml(p.date)}</td>
+          <tr class="hover:bg-amber-50/40 transition group">
+            <td class="py-3 pl-5 sm:pl-7 pr-3 font-mono-label font-semibold text-stone-400">${num}</td>
+            <td class="py-3 px-3 font-mono-label text-[11px] text-stone-500 whitespace-nowrap">${escapeHtml(p.date)}</td>
             <td class="py-3 px-3">
-              <a href="#${escapeHtml(p.id)}" class="font-bold text-slate-900 group-hover:text-[#0A66C2] transition leading-snug block">
+              <a href="#${escapeHtml(p.id)}" class="font-semibold text-stone-900 group-hover:text-amber-900 transition leading-snug block">
                 ${escapeHtml(p.title)}
               </a>
             </td>
             <td class="py-3 px-3 hidden sm:table-cell whitespace-nowrap">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${badgeClass}">${escapeHtml(p.theme)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-medium border ${badgeClass}">${escapeHtml(p.theme)}</span>
             </td>
-            <td class="py-3 px-3 hidden md:table-cell text-slate-500 whitespace-nowrap">${escapeHtml(p.diagramType || 'Framework')}</td>
+            <td class="py-3 px-3 hidden md:table-cell whitespace-nowrap">
+              <span class="font-mono-label text-[10px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-600">${escapeHtml(p.source)}</span>
+            </td>
             <td class="py-3 pl-3 pr-5 sm:pr-7 text-right whitespace-nowrap">
               <button type="button" data-present-idx="${i}"
-                class="idx-present-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#0A66C2] bg-blue-50 hover:bg-blue-100 border border-blue-200/80 cursor-pointer">
+                class="idx-present-btn px-2.5 py-1 rounded-full text-[11px] font-medium text-stone-700 bg-stone-100 hover:bg-amber-100 hover:text-amber-900 cursor-pointer transition">
                 Slide
               </button>
             </td>
@@ -738,7 +791,7 @@
 
       const container = document.getElementById('playbooksContainer');
       container.innerHTML = currentFiltered.map((p, i) => `
-        <article id="${escapeHtml(p.id)}" class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 scroll-mt-32">
+        <article id="${escapeHtml(p.id)}" class="editorial-card rounded-2xl p-6 sm:p-8 scroll-mt-32">
           ${buildPlaybookInner(p, false, String(i + 1).padStart(2, '0'))}
         </article>
       `).join('');
@@ -759,7 +812,7 @@
       const p = currentFiltered[deckIndex];
       document.getElementById('deckCounter').textContent = `${deckIndex + 1} / ${currentFiltered.length}`;
       document.getElementById('deckSlideTitle').textContent = p.title;
-      document.getElementById('deckThemeTag').textContent = `${p.theme} · ${p.date}`;
+      document.getElementById('deckThemeTag').textContent = `${p.theme} · ${p.date} · ${p.source}`;
       document.getElementById('deckContent').innerHTML = buildPlaybookInner(p, true, String(deckIndex + 1).padStart(2, '0'));
       document.getElementById('deckModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
@@ -784,11 +837,11 @@
       if (e.key === 'ArrowRight') openDeck(deckIndex + 1);
       if (e.key === 'ArrowLeft') openDeck(deckIndex - 1);
     });
-
     document.getElementById('sortOrder').addEventListener('change', e => {
       sortOrder = e.target.value;
       renderPlaybooks();
     });
+
     renderFilters();
     renderPlaybooks();
   </script>
