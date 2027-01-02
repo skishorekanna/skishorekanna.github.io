@@ -1,0 +1,46 @@
+<article class="space-y-7">
+  <header class="border-b border-stone-200 pb-5 space-y-2">
+    <div class="flex flex-wrap items-center gap-2 font-mono-label text-[11px]">
+      <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-sans font-medium">Test Strategy</span>
+      <span class="text-stone-400">· Nov 19, 2025</span>
+      <span class="px-2 py-0.5 rounded bg-stone-100 text-stone-600">LinkedIn</span>
+    </div>
+    <h1 class="font-serif-display text-3xl sm:text-4xl font-semibold text-stone-900 leading-tight">Risk-First Quality Architecture for Agile Delivery</h1>
+    <p class="text-sm sm:text-base text-stone-600 leading-relaxed">Why trying to test every flow equally slows releases down—and the four-layer setup that helps teams move fast without guessing.</p>
+  </header>
+
+  <section class="space-y-3 text-sm text-stone-700 leading-relaxed max-w-3xl">
+    <p>
+      When delivery timelines tighten, QA teams usually fall into one of two traps: either they run a bloated regression suite that delays every release, or they skip checks blindly and hope nothing breaks in production. Neither scales well.
+    </p>
+    <p>
+      A risk-first test strategy flips the starting point. Instead of asking <em>“how many test cases can we run before Friday?”</em>, you start by asking <em>“if something fails here, how badly does it hurt customers?”</em> Once you anchor on blast radius, it becomes much easier to decide what belongs in a fast pull-request gate, what needs end-to-end coverage, and what can simply be monitored closely after rollout.
+    </p>
+  </section>
+
+  <div class="rounded-xl border border-stone-200 bg-white dot-grid p-4 sm:p-6 space-y-3">
+    <div class="font-mono-label text-[11px] font-medium text-stone-600">Four-Layer Stack · Business Risk → Continuous Feedback</div>
+    <div class="space-y-2.5 max-w-3xl mx-auto">
+      <div class="rounded-xl bg-stone-900 text-[#FAF9F6] p-4 text-center"><div class="font-mono-label text-[10px] uppercase text-amber-300">Layer 1 · Governance</div><div class="text-sm font-semibold mt-0.5">Business Risk &amp; Release Readiness</div><div class="text-[11px] text-stone-300 mt-0.5">Customer impact, compliance exposure &amp; clear go/no-go criteria</div></div>
+      <div class="text-center text-stone-400 text-sm">↓</div>
+      <div class="rounded-xl bg-teal-800 text-white p-4 text-center"><div class="font-mono-label text-[10px] uppercase text-teal-200">Layer 2 · Shift-Left Gates</div><div class="text-sm font-semibold mt-0.5">Agile Planning &amp; CI/CD Enforcement</div><div class="text-[11px] text-teal-100 mt-0.5">PR checks, automated smoke gates &amp; contract validations</div></div>
+      <div class="text-center text-stone-400 text-sm">↓</div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center">
+        <div class="rounded-xl bg-white border border-stone-200 p-3"><div class="text-xs font-semibold text-stone-900">API &amp; Integration</div><div class="text-[11px] text-stone-500 mt-0.5">Fast core validation</div></div>
+        <div class="rounded-xl bg-white border border-stone-200 p-3"><div class="text-xs font-semibold text-stone-900">Critical E2E Flows</div><div class="text-[11px] text-stone-500 mt-0.5">Top customer journeys</div></div>
+        <div class="rounded-xl bg-white border border-stone-200 p-3"><div class="text-xs font-semibold text-stone-900">Scale &amp; Resilience</div><div class="text-[11px] text-stone-500 mt-0.5">Performance &amp; stress</div></div>
+      </div>
+      <div class="text-center text-stone-400 text-sm">↓</div>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-center"><div class="font-mono-label text-[10px] uppercase text-amber-800">Layer 4 · Feedback</div><div class="text-sm font-semibold text-amber-950 mt-0.5">Continuous Monitoring &amp; Defect Learning</div><div class="text-[11px] text-amber-900/80 mt-0.5">Production signals sharpen Layer 1 decisions next sprint</div></div>
+    </div>
+  </div>
+
+  <section class="space-y-3 text-sm text-stone-700 leading-relaxed max-w-3xl">
+    <h2 class="font-serif-display text-xl font-semibold text-stone-900">Why the bottom arrow matters most</h2>
+    <p>
+      Many diagrams stop at execution. In real teams, the value comes from closing the loop: every escaped bug or noisy alert in production tells you something about where your Layer 1 risk map was wrong. Feeding that learning back into the next sprint keeps the test suite lean, relevant, and aligned with how customers actually use the product.
+    </p>
+  </section>
+
+  <p class="text-xs text-stone-500">From a visual LinkedIn post covering #SoftwareTesting, #QualityAssurance, #TestStrategy, #QALeadership, #RiskManagement, and #AgileTesting.</p>
+</article>
