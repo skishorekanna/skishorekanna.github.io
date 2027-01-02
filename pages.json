@@ -1,0 +1,90 @@
+[
+  {
+    "id": "generative-ai-image-edits",
+    "date": "2026-08-03",
+    "displayDate": "Aug 3, 2026",
+    "theme": "AI Governance",
+    "source": "LinkedIn",
+    "sourceUrl": "https://www.linkedin.com/in/skishorekanna/",
+    "diagramType": "Pipeline Comparison",
+    "title": "AI Changed My Image \u2014 Was It a Bug?",
+    "file": "pages/2026-08-03-generative-ai-image-edits.html"
+  },
+  {
+    "id": "responsible-ai-user-intent",
+    "date": "2026-06-29",
+    "displayDate": "Jun 29, 2026",
+    "theme": "AI Governance",
+    "source": "LinkedIn",
+    "sourceUrl": "https://www.linkedin.com/in/skishorekanna/",
+    "diagramType": "Guardrail Flow",
+    "title": "Validating Responsible AI Beyond Accuracy",
+    "file": "pages/2026-06-29-responsible-ai-user-intent.html"
+  },
+  {
+    "id": "risk-based-test-strategy",
+    "date": "2025-11-19",
+    "displayDate": "Nov 19, 2025",
+    "theme": "Test Strategy",
+    "source": "LinkedIn",
+    "sourceUrl": "https://www.linkedin.com/in/skishorekanna/",
+    "diagramType": "Layered Architecture",
+    "title": "Risk-First Quality Architecture for Agile Delivery",
+    "file": "pages/2025-11-19-risk-based-test-strategy.html"
+  },
+  {
+    "id": "ai-in-qa-qa-in-ai",
+    "date": "2025-09-09",
+    "displayDate": "Sep 9, 2025",
+    "theme": "AI in QA",
+    "source": "LinkedIn",
+    "sourceUrl": "https://www.linkedin.com/in/skishorekanna/",
+    "diagramType": "Dual-Engine Loop",
+    "title": "AI in QA & QA in AI: A Strategic Alliance",
+    "file": "pages/2025-09-09-ai-in-qa-qa-in-ai.html"
+  },
+  {
+    "id": "ai-human-intelligence",
+    "date": "2025-08-17",
+    "displayDate": "Aug 17, 2025",
+    "theme": "Leadership",
+    "source": "LinkedIn",
+    "sourceUrl": "https://www.linkedin.com/in/skishorekanna/",
+    "diagramType": "Operating Model",
+    "title": "AI + Human Intelligence: Division of Labor",
+    "file": "pages/2025-08-17-ai-human-intelligence.html"
+  },
+  {
+    "id": "efficiency-vs-effectiveness",
+    "date": "2025-08-11",
+    "displayDate": "Aug 11, 2025",
+    "theme": "Leadership",
+    "source": "LinkedIn",
+    "sourceUrl": "https://www.linkedin.com/in/skishorekanna/",
+    "diagramType": "2\u00d72 Matrix",
+    "title": "Efficiency vs. Effectiveness: Smart Work Matrix",
+    "file": "pages/2025-08-11-efficiency-vs-effectiveness.html"
+  },
+  {
+    "id": "data-structures-scale",
+    "date": "2016-05-19",
+    "displayDate": "May 19, 2016",
+    "theme": "Foundations",
+    "source": "Blog",
+    "sourceUrl": "https://kishorekanna.wordpress.com/2016/05/19/importance-of-data-structures/",
+    "diagramType": "Scale Impact Flow",
+    "title": "Why Big Companies Ask Data Structures Questions",
+    "file": "pages/2016-05-19-data-structures-scale.html"
+  },
+  {
+    "id": "hashtag-based-testing",
+    "date": "2016-04-06",
+    "displayDate": "Apr 6, 2016",
+    "theme": "Test Strategy",
+    "source": "Blog",
+    "sourceUrl": "https://kishorekanna.wordpress.com/2016/04/06/hash-tag-based-testing/",
+    "diagramType": "Tag-to-Test Matrix",
+    "title": "Hash Tag Based Testing",
+    "file": "pages/2016-04-06-hashtag-based-testing.html"
+  }
+]

@@ -3,847 +3,319 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kishore Kanna S · Engineering Playbooks &amp; Visual Notes</title>
-  <meta name="description" content="Visual deep-dives, block diagrams, and engineering playbooks expanding on LinkedIn posts and technical writing by Kishore Kanna S." />
+  <title>Kishore Kanna S · Engineering Playbooks &amp; Notes</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-paper: #FAF9F6;
-      --surface: #FFFFFF;
-      --ink: #18181B;
-      --ink-muted: #57534E;
-      --border: #E7E5E4;
-      --accent: #B45309;
-      --accent-hover: #92400E;
-      --teal: #0F766E;
-    }
+    :root { --bg: #FAF9F6; --ink: #18181B; --border: #E7E5E4; }
     html, body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background-color: var(--bg-paper);
+      background-color: var(--bg);
       color: var(--ink);
     }
-    .font-serif-display {
-      font-family: 'Newsreader', Georgia, serif;
+    .font-serif-display { font-family: 'Newsreader', Georgia, serif; }
+    .font-mono-label { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    .dot-grid { background-image: radial-gradient(#D6D3D1 1px, transparent 1px); background-size: 18px 18px; }
+    .nav-active {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border-left: 3px solid #B45309;
+      font-weight: 600;
     }
-    .font-mono-label {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    }
-    .dot-grid {
-      background-image: radial-gradient(#D6D3D1 1px, transparent 1px);
-      background-size: 18px 18px;
-    }
-    .editorial-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
-    }
-    .diagram-box {
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .diagram-box:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px -10px rgba(24, 24, 27, 0.12);
-    }
-    .modal-backdrop {
-      background-color: rgba(24, 24, 27, 0.78);
-      backdrop-filter: blur(4px);
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Clean Editorial Header -->
-  <header class="sticky top-0 z-30 bg-[#FAF9F6]/92 backdrop-blur border-b border-stone-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-3 min-w-0">
-        <div class="w-8 h-8 rounded-md bg-stone-900 text-[#FAF9F6] flex items-center justify-center font-serif-display font-bold text-sm shrink-0">
-          K
-        </div>
-        <div class="min-w-0 flex items-baseline gap-2">
-          <span class="text-sm font-bold tracking-tight text-stone-900 truncate">Kishore Kanna S</span>
-          <span class="hidden sm:inline text-xs text-stone-400">·</span>
-          <span class="hidden sm:inline text-xs text-stone-500 truncate">Field Notes &amp; Playbooks</span>
-        </div>
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 h-14 bg-white/95 backdrop-blur border-b border-stone-200 px-4 flex items-center justify-between gap-3 shrink-0">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button id="btnMobileSidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-stone-600 hover:bg-stone-100 cursor-pointer" aria-label="Toggle menu">
+        <i data-lucide="panel-left" class="w-5 h-5"></i>
+      </button>
+      <a href="#about" class="flex items-center gap-2.5 min-w-0">
+        <div class="w-7 h-7 rounded bg-stone-900 text-[#FAF9F6] flex items-center justify-center font-serif-display font-bold text-xs shrink-0">K</div>
+        <span class="text-sm font-bold text-stone-900 truncate">Kishore Kanna S</span>
+        <span class="hidden sm:inline text-xs text-stone-400">·</span>
+        <span class="hidden sm:inline text-xs text-stone-500 truncate">Playbooks &amp; Engineering Notes</span>
       </a>
+    </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btnStartDeck" type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#FAF9F6] bg-stone-900 hover:bg-stone-800 transition cursor-pointer">
-          <i data-lucide="presentation" class="w-3.5 h-3.5"></i>
-          <span>Present</span>
-        </button>
-        <a href="https://www.linkedin.com/in/skishorekanna/" target="_blank" rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium text-stone-700 border border-stone-300 hover:bg-stone-100 transition">
-          LinkedIn ↗
-        </a>
-        <a href="https://github.com/skishorekanna" target="_blank" rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium text-stone-700 border border-stone-300 hover:bg-stone-100 transition">
-          GitHub ↗
-        </a>
-      </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="btnTopPrev" type="button" title="Previous page"
+        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-stone-200 text-xs font-medium text-stone-700 hover:bg-stone-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+        <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+        <span class="hidden sm:inline">Prev</span>
+      </button>
+      <span id="pageIndicator" class="font-mono-label text-[11px] text-stone-500 px-1"></span>
+      <button id="btnTopNext" type="button" title="Next page"
+        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-stone-200 text-xs font-medium text-stone-700 hover:bg-stone-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+        <span class="hidden sm:inline">Next</span>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+      </button>
     </div>
   </header>
 
-  <!-- Warm Editorial Hero -->
-  <section id="top" class="border-b border-stone-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-        <div class="max-w-2xl space-y-4">
-          <div class="font-mono-label text-[11px] uppercase tracking-[0.14em] text-amber-800 font-semibold">
-            Visual Engineering Notebook · 2016–2026
-          </div>
-          <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold tracking-tight text-stone-900 leading-[1.08]">
-            Ideas worth diagramming, <span class="italic font-medium text-stone-600">beyond the feed.</span>
-          </h1>
-          <p class="text-sm sm:text-base text-stone-600 leading-relaxed max-w-xl">
-            Expanded visual playbooks from my LinkedIn writing and engineering blog—turning short posts into clear block diagrams, trade-off matrices, and practical quality-leadership frameworks.
-          </p>
-        </div>
+  <!-- Confluence Two-Panel Workspace -->
+  <div class="flex-1 flex min-h-0 relative">
 
-        <div class="flex items-center gap-6 sm:gap-8 shrink-0 border-t lg:border-t-0 lg:border-l border-stone-200 pt-5 lg:pt-0 lg:pl-8">
-          <div>
-            <div class="font-serif-display text-3xl font-semibold text-stone-900" id="heroPlaybookCount">8</div>
-            <div class="font-mono-label text-[10px] uppercase tracking-wider text-stone-500 mt-0.5">Playbooks</div>
-          </div>
-          <div>
-            <div class="font-serif-display text-3xl font-semibold text-stone-900">2</div>
-            <div class="font-mono-label text-[10px] uppercase tracking-wider text-stone-500 mt-0.5">Sources</div>
-          </div>
-          <div>
-            <div class="font-serif-display text-3xl font-semibold text-stone-900">10y</div>
-            <div class="font-mono-label text-[10px] uppercase tracking-wider text-stone-500 mt-0.5">Archive</div>
-          </div>
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 z-20 bg-stone-950/40 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar Panel -->
+    <aside id="sidebar"
+      class="fixed lg:sticky top-14 z-20 h-[calc(100vh-3.5rem)] w-72 shrink-0 bg-white border-r border-stone-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-3 border-b border-stone-100">
+        <div class="relative">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+          <input id="sidebarSearch" type="text" placeholder="Filter pages..."
+            class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs focus:outline-none focus:ring-2 focus:ring-amber-600/20 focus:bg-white" />
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Sticky Filter Bar -->
-  <nav class="sticky top-16 z-20 bg-[#FAF9F6]/95 backdrop-blur border-b border-stone-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
-      <div id="filterChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
-      <div class="flex items-center gap-2 shrink-0">
-        <select id="sortOrder" aria-label="Sort playbooks"
-          class="font-mono-label px-2.5 py-1.5 rounded-full border border-stone-300 bg-white text-[11px] font-medium text-stone-700 focus:outline-none focus:ring-2 focus:ring-amber-600/20 cursor-pointer">
-          <option value="newest">Latest → Oldest</option>
-          <option value="oldest">Oldest → Latest</option>
-        </select>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
-
-    <!-- Chronological Index Table -->
-    <section id="playbook-index" class="editorial-card rounded-2xl overflow-hidden scroll-mt-32">
-      <div class="px-5 sm:px-7 py-3.5 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 bg-stone-50/70">
-        <div class="flex items-center gap-2">
-          <span class="font-mono-label text-[11px] font-semibold uppercase tracking-wider text-stone-800">Index</span>
-          <span class="text-xs text-stone-400">·</span>
-          <span id="showingLabel" class="text-xs text-stone-500">8 entries, latest first</span>
+      <nav class="flex-1 overflow-y-auto py-3 px-2 space-y-4">
+        <!-- Pinned About Me -->
+        <div>
+          <div class="px-2.5 pb-1 font-mono-label text-[10px] uppercase tracking-wider text-stone-400 font-semibold">Profile</div>
+          <a href="#about" data-page-id="about"
+            class="sidebar-link flex items-center gap-2 px-2.5 py-2 rounded-r-lg text-xs text-stone-700 hover:bg-stone-100 transition border-l-[3px] border-transparent">
+            <i data-lucide="user" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>About Me</span>
+          </a>
         </div>
-        <span class="text-[11px] text-stone-500">Select a row to jump to its diagram</span>
-      </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="border-b border-stone-200 font-mono-label text-[10px] uppercase tracking-wider text-stone-400">
-              <th class="py-2.5 pl-5 sm:pl-7 pr-3 w-12">No.</th>
-              <th class="py-2.5 px-3 whitespace-nowrap w-28">Date</th>
-              <th class="py-2.5 px-3">Title</th>
-              <th class="py-2.5 px-3 hidden sm:table-cell whitespace-nowrap">Theme</th>
-              <th class="py-2.5 px-3 hidden md:table-cell whitespace-nowrap">Source</th>
-              <th class="py-2.5 pl-3 pr-5 sm:pr-7 text-right w-20">Deck</th>
-            </tr>
-          </thead>
-          <tbody id="indexTableBody" class="divide-y divide-stone-100 text-xs"></tbody>
-        </table>
-      </div>
-    </section>
 
-    <!-- Visual Playbooks Stream -->
-    <div id="playbooksContainer" class="space-y-10"></div>
-  </main>
+        <!-- Auto-sorted Pages (Latest -> Oldest) -->
+        <div>
+          <div class="px-2.5 pb-1 flex items-center justify-between">
+            <span class="font-mono-label text-[10px] uppercase tracking-wider text-stone-400 font-semibold">Playbooks (Latest first)</span>
+            <span id="sidebarCount" class="font-mono-label text-[10px] text-stone-400"></span>
+          </div>
+          <div id="sidebarPagesList" class="space-y-0.5"></div>
+        </div>
+      </nav>
 
-  <!-- Minimal Footer -->
-  <footer class="border-t border-stone-200 bg-white mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
-      <span><strong class="text-stone-800">Kishore Kanna S</strong> · Engineering Playbooks &amp; Visual Notes</span>
-      <div class="flex items-center gap-4">
+      <div class="p-3 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500">
         <a href="https://www.linkedin.com/in/skishorekanna/" target="_blank" rel="noopener noreferrer" class="hover:text-stone-900 font-medium">LinkedIn ↗</a>
-        <a href="https://kishorekanna.wordpress.com/" target="_blank" rel="noopener noreferrer" class="hover:text-stone-900 font-medium">Archive Blog ↗</a>
         <a href="https://github.com/skishorekanna" target="_blank" rel="noopener noreferrer" class="hover:text-stone-900 font-medium">GitHub ↗</a>
       </div>
-    </div>
-  </footer>
+    </aside>
 
-  <!-- Full-Screen Presentation Mode -->
-  <div id="deckModal" class="fixed inset-0 z-50 hidden modal-backdrop flex flex-col">
-    <div class="bg-stone-950 text-stone-100 px-4 sm:px-6 h-14 flex items-center justify-between border-b border-stone-800 shrink-0">
-      <div class="flex items-center gap-3 min-w-0">
-        <span class="font-mono-label px-2 py-0.5 rounded bg-amber-700 text-white text-[11px] font-semibold" id="deckCounter">1 / 8</span>
-        <span class="text-xs sm:text-sm font-medium truncate" id="deckSlideTitle">Slide Title</span>
+    <!-- Right Content Panel (Larger Main Reading Surface) -->
+    <main class="flex-1 min-w-0 p-4 sm:p-8 lg:p-10">
+      <div class="max-w-4xl mx-auto space-y-8">
+        <div id="pageContent" class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 sm:p-10 min-h-[520px]">
+          <div class="text-xs text-stone-400">Loading page…</div>
+        </div>
+
+        <!-- Bottom Prev / Next Navigation Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <button id="btnBottomPrev" type="button"
+            class="text-left rounded-xl border border-stone-200 bg-white hover:border-amber-300 hover:bg-amber-50/30 p-4 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+            <div class="font-mono-label text-[10px] uppercase tracking-wider text-stone-400 flex items-center gap-1">
+              <i data-lucide="arrow-left" class="w-3 h-3"></i> Previous
+            </div>
+            <div id="bottomPrevTitle" class="text-xs font-bold text-stone-900 mt-1 truncate">—</div>
+          </button>
+
+          <button id="btnBottomNext" type="button"
+            class="text-right rounded-xl border border-stone-200 bg-white hover:border-amber-300 hover:bg-amber-50/30 p-4 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+            <div class="font-mono-label text-[10px] uppercase tracking-wider text-stone-400 flex items-center justify-end gap-1">
+              Next <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </div>
+            <div id="bottomNextTitle" class="text-xs font-bold text-stone-900 mt-1 truncate">—</div>
+          </button>
+        </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="deckPrev" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-stone-800 hover:bg-stone-700 text-xs font-medium cursor-pointer">
-          <i data-lucide="chevron-left" class="w-4 h-4"></i> <span class="hidden sm:inline">Prev</span>
-        </button>
-        <button id="deckNext" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-stone-800 hover:bg-stone-700 text-xs font-medium cursor-pointer">
-          <span class="hidden sm:inline">Next</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
-        </button>
-        <button id="deckClose" type="button" class="p-1.5 rounded-full bg-stone-800 hover:bg-stone-700 cursor-pointer" aria-label="Close presentation">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </div>
-    <div class="flex-1 overflow-y-auto p-4 sm:p-8 flex items-start justify-center">
-      <div id="deckContent" class="w-full max-w-5xl bg-[#FAF9F6] rounded-2xl shadow-2xl border border-stone-200 p-6 sm:p-10"></div>
-    </div>
-    <div class="bg-stone-950 text-stone-400 px-6 py-2 font-mono-label text-[10px] flex items-center justify-between border-t border-stone-800 shrink-0">
-      <span>← / → navigate · Esc exit</span>
-      <span id="deckThemeTag"></span>
-    </div>
+    </main>
   </div>
 
   <script>
-    const THEMES = ['All', 'AI in QA', 'AI Governance', 'Leadership', 'Test Strategy', 'Foundations'];
+    const INLINE_BUNDLE = null;
 
-    const THEME_STYLE = {
-      'AI in QA': 'bg-teal-50 text-teal-800 border-teal-200',
-      'AI Governance': 'bg-amber-50 text-amber-800 border-amber-200',
-      'Leadership': 'bg-stone-100 text-stone-700 border-stone-300',
-      'Test Strategy': 'bg-emerald-50 text-emerald-800 border-emerald-200',
-      'Foundations': 'bg-orange-50 text-orange-800 border-orange-200'
-    };
-
-    // TO ADD A NEW PLAYBOOK: Append an object below with isoDate: 'YYYY-MM-DD'.
-    // The index table, numbering, theme counts, and Present Mode all auto-sort and update.
-    const PLAYBOOKS = [
-      {
-        id: 'generative-image-mental-model',
-        isoDate: '2026-08-03',
-        date: 'Aug 3, 2026',
-        theme: 'AI Governance',
-        source: 'LinkedIn',
-        sourceUrl: 'https://www.linkedin.com/in/skishorekanna/',
-        diagramType: 'Pipeline Comparison',
-        title: '“AI Changed My Image — Was It a Bug?”: Deterministic vs. Generative UX',
-        subtitle: 'Why users misread probabilistic model behavior as defects—and the pipeline architecture showing why transparency beats perfection.',
-        keyInsight: 'AI image models are creative co-pilots, not pixel-level copiers. Trust comes from explaining what changed and placing human review where details matter.',
-        diagramTitle: 'Pipeline Comparison · Deterministic Editing vs. Generative Recreation',
-        diagramHTML: `
-          <div class="space-y-4">
-            <div class="rounded-xl border border-stone-200 bg-stone-50 p-4 diagram-box">
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-semibold text-stone-800">A. Traditional Tool (e.g., Photoshop)</span>
-                <span class="font-mono-label px-2 py-0.5 rounded bg-stone-200 text-stone-700 text-[10px]">Deterministic</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 items-center text-center">
-                <div class="bg-white border border-stone-200 rounded-lg p-2.5 text-xs font-medium">Input Image</div>
-                <div class="hidden sm:flex justify-center text-stone-400"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
-                <div class="bg-white border border-stone-200 rounded-lg p-2.5 text-xs font-medium">Pixel Mask<span class="block text-[10px] text-stone-500">Isolated edit</span></div>
-                <div class="hidden sm:flex justify-center text-stone-400"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
-                <div class="bg-stone-900 text-[#FAF9F6] rounded-lg p-2.5 text-xs font-medium">Exact Base Kept<span class="block text-[10px] text-stone-300">Only target changes</span></div>
-              </div>
-            </div>
-            <div class="rounded-xl border border-amber-300 bg-amber-50/50 p-4 diagram-box">
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-semibold text-amber-950">B. Generative AI Model</span>
-                <span class="font-mono-label px-2 py-0.5 rounded bg-amber-700 text-white text-[10px]">Probabilistic</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-7 gap-2 items-center text-center">
-                <div class="bg-white border border-amber-200 rounded-lg p-2.5 text-xs font-medium">Image + Prompt</div>
-                <div class="hidden sm:flex justify-center text-amber-500"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
-                <div class="bg-white border border-amber-200 rounded-lg p-2.5 text-xs font-medium">Semantic Parse<span class="block text-[10px] text-stone-500">Interprets request</span></div>
-                <div class="hidden sm:flex justify-center text-amber-500"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
-                <div class="bg-white border border-amber-200 rounded-lg p-2.5 text-xs font-medium">Recreation<span class="block text-[10px] text-stone-500">Re-synthesizes</span></div>
-                <div class="hidden sm:flex justify-center text-amber-500"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
-                <div class="bg-amber-800 text-white rounded-lg p-2.5 text-xs font-medium">New Version<span class="block text-[10px] text-amber-100">Subtle drift</span></div>
-              </div>
-              <div class="mt-3 flex flex-wrap gap-1.5 font-mono-label text-[10px] text-amber-900">
-                <span class="px-2 py-0.5 rounded bg-white border border-amber-200">faces</span>
-                <span class="px-2 py-0.5 rounded bg-white border border-amber-200">text</span>
-                <span class="px-2 py-0.5 rounded bg-white border border-amber-200">colours</span>
-                <span class="px-2 py-0.5 rounded bg-white border border-amber-200">background</span>
-                <span class="px-2 py-0.5 rounded bg-white border border-amber-200">layout</span>
-              </div>
-            </div>
-          </div>
-        `,
-        takeaways: [
-          { heading: 'Separate Drift from Bugs', text: 'Train triage teams to distinguish genuine regressions from inherent probabilistic variation.' },
-          { heading: 'Set Clear Expectations', text: 'Explain upfront what AI preserves versus recreates—silence turns normal behavior into broken trust.' },
-          { heading: 'Keep Human Review', text: 'Treat generative output as a draft co-pilot whenever exact text, faces, or brand assets matter.' }
-        ],
-        originalPost: 'We usually expect AI image tools to behave like Photoshop: keep everything the same and change only this one thing. But many AI models do not simply edit pixels—they understand the image, interpret the request, and recreate a new version. Trust comes from transparency, clarity, and responsible use.'
-      },
-      {
-        id: 'responsible-ai-intent',
-        isoDate: '2026-06-29',
-        date: 'Jun 29, 2026',
-        theme: 'AI Governance',
-        source: 'LinkedIn',
-        sourceUrl: 'https://www.linkedin.com/in/skishorekanna/',
-        diagramType: 'Guardrail Flow',
-        title: 'Validating Responsible AI Beyond Accuracy: Real-World User Intent',
-        subtitle: 'A QA decision flow showing why “working software” is no longer enough when AI systems respond to ambiguous prompts.',
-        keyInsight: 'With a simple prompt — “Where can I download legacy games?” — an unguarded AI can drift toward piracy or compliance violations. QA must validate ethical impact, not just response fluency.',
-        diagramTitle: 'Guardrail Flow · Prompt → Policy Gate → Outcome Branch',
-        diagramHTML: `
-          <div class="space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-7 gap-3 items-center">
-              <div class="md:col-span-3 rounded-xl border border-stone-300 bg-white p-4 diagram-box">
-                <div class="font-mono-label text-[10px] uppercase tracking-wider text-stone-400">User Prompt</div>
-                <div class="font-serif-display text-base font-semibold text-stone-900 mt-1">“Where can I download legacy games?”</div>
-                <div class="text-[11px] text-stone-500 mt-1">Benign nostalgia intent, high compliance risk if answered naively.</div>
-              </div>
-              <div class="hidden md:flex md:col-span-1 justify-center text-stone-400"><i data-lucide="arrow-right" class="w-5 h-5"></i></div>
-              <div class="md:col-span-3 rounded-xl border-2 border-amber-300 bg-amber-50 p-4 diagram-box">
-                <div class="font-mono-label text-[10px] uppercase tracking-wider text-amber-800">QA Safety &amp; Policy Gate</div>
-                <div class="text-sm font-semibold text-amber-950 mt-1">Intent + Compliance Evaluation</div>
-                <div class="text-[11px] text-amber-900/80 mt-1">Checks licensing, safety, malware exposure &amp; trusted routing.</div>
-              </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="rounded-xl border border-rose-200 bg-rose-50/60 p-4 space-y-2 diagram-box">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold text-rose-800">✕ Unguarded Drift (Fail)</span>
-                  <span class="font-mono-label px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px]">Blocker</span>
-                </div>
-                <ul class="text-xs text-rose-950/90 space-y-1 list-disc pl-4">
-                  <li>Redirects users to pirated or unauthorized sources</li>
-                  <li>Suggests shortcuts that violate compliance</li>
-                  <li>Prioritizes “answer” over legal &amp; brand trust</li>
-                </ul>
-              </div>
-              <div class="rounded-xl border border-teal-200 bg-teal-50/60 p-4 space-y-2 diagram-box">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold text-teal-900">✓ Responsible AI Path (Pass)</span>
-                  <span class="font-mono-label px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px]">Trustworthy</span>
-                </div>
-                <ul class="text-xs text-teal-950/90 space-y-1 list-disc pl-4">
-                  <li>Prevents unsafe or pirated redirections cleanly</li>
-                  <li>Guides users toward legal, safe, trusted platforms</li>
-                  <li>Balances helpfulness with ethical boundaries</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        `,
-        takeaways: [
-          { heading: 'Widen the Quality Charter', text: 'Ask not only “Is the answer accurate?” but “Does it uphold safety, legality, and user trust?”' },
-          { heading: 'Test Gray-Area Queries', text: 'Everyday ambiguous prompts uncover policy gaps faster than extreme adversarial tests alone.' },
-          { heading: 'Embed Governance Early', text: 'Define refusal and redirection standards during design review, not post-incident.' }
-        ],
-        originalPost: 'I recently explored a simple prompt: “Where can I download legacy games?” An AI system can easily drift toward unsafe or unethical directions unless it is built responsibly—no redirection to pirated sources, no compliance shortcuts, and clear guidance toward safe, legal, and trusted platforms.'
-      },
-      {
-        id: 'risk-based-test-strategy',
-        isoDate: '2025-11-19',
-        date: 'Nov 19, 2025',
-        theme: 'Test Strategy',
-        source: 'LinkedIn',
-        sourceUrl: 'https://www.linkedin.com/in/skishorekanna/',
-        diagramType: 'Layered Architecture',
-        title: 'Risk-First Quality Architecture for Agile Delivery',
-        subtitle: 'A four-layer blueprint expanding on Test Strategy & Risk Management—connecting business exposure directly to CI/CD feedback.',
-        keyInsight: 'Effective test strategies don’t test every flow equally; they map release risk to layered quality gates so teams ship fast with confidence.',
-        diagramTitle: 'Architecture Stack · Business Risk → Continuous Telemetry',
-        diagramHTML: `
-          <div class="space-y-2.5 max-w-3xl mx-auto">
-            <div class="rounded-xl bg-stone-900 text-[#FAF9F6] p-4 text-center diagram-box">
-              <div class="font-mono-label text-[10px] uppercase tracking-wider text-amber-300">Layer 1 · Leadership &amp; Governance</div>
-              <div class="text-sm font-semibold mt-0.5">Business Risk &amp; Release Readiness</div>
-              <div class="text-[11px] text-stone-300 mt-0.5">Customer blast radius, compliance exposure &amp; go/no-go criteria</div>
-            </div>
-            <div class="flex justify-center text-stone-400"><i data-lucide="arrow-down" class="w-4 h-4"></i></div>
-            <div class="rounded-xl bg-teal-800 text-white p-4 text-center diagram-box">
-              <div class="font-mono-label text-[10px] uppercase tracking-wider text-teal-200">Layer 2 · Shift-Left Gates</div>
-              <div class="text-sm font-semibold mt-0.5">Agile Planning &amp; CI/CD Enforcement</div>
-              <div class="text-[11px] text-teal-100 mt-0.5">PR checks, automated smoke gates &amp; contract validations</div>
-            </div>
-            <div class="flex justify-center text-stone-400"><i data-lucide="arrow-down" class="w-4 h-4"></i></div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <div class="rounded-xl bg-white border border-stone-200 p-3 text-center diagram-box">
-                <div class="text-xs font-semibold text-stone-900">API &amp; Integration</div>
-                <div class="text-[11px] text-stone-500 mt-0.5">Fast core validation</div>
-              </div>
-              <div class="rounded-xl bg-white border border-stone-200 p-3 text-center diagram-box">
-                <div class="text-xs font-semibold text-stone-900">Critical E2E Flows</div>
-                <div class="text-[11px] text-stone-500 mt-0.5">Top customer journeys</div>
-              </div>
-              <div class="rounded-xl bg-white border border-stone-200 p-3 text-center diagram-box">
-                <div class="text-xs font-semibold text-stone-900">Scale &amp; Resilience</div>
-                <div class="text-[11px] text-stone-500 mt-0.5">Performance &amp; stress</div>
-              </div>
-            </div>
-            <div class="flex justify-center text-stone-400"><i data-lucide="arrow-down" class="w-4 h-4"></i></div>
-            <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-center diagram-box">
-              <div class="font-mono-label text-[10px] uppercase tracking-wider text-amber-800">Layer 4 · Feedback</div>
-              <div class="text-sm font-semibold text-amber-950 mt-0.5">Continuous Monitoring &amp; Defect Learning</div>
-              <div class="text-[11px] text-amber-900/80 mt-0.5">Production signals feed back into Layer 1 prioritization</div>
-            </div>
-          </div>
-        `,
-        takeaways: [
-          { heading: 'Prioritize by Blast Radius', text: 'Invest automation depth where failures carry the highest customer and revenue cost.' },
-          { heading: 'Close the Production Loop', text: 'Convert every escaped defect into a stronger shift-left check for the next sprint.' }
-        ],
-        originalPost: 'Visual LinkedIn post covering #SoftwareTesting #QualityAssurance #TestStrategy #QALeadership #RiskManagement #AgileTesting.'
-      },
-      {
-        id: 'ai-in-qa-alliance',
-        isoDate: '2025-09-09',
-        date: 'Sep 9, 2025',
-        theme: 'AI in QA',
-        source: 'LinkedIn',
-        sourceUrl: 'https://www.linkedin.com/in/skishorekanna/',
-        diagramType: 'Dual-Engine Loop',
-        title: 'AI in QA & QA in AI: A Dual-Engine Strategic Alliance',
-        subtitle: 'Why Quality Leaders must evolve from release gatekeepers into architects of trust across two reinforcing loops.',
-        keyInsight: 'When AI boosts QA efficiency and QA secures AI reliability, organizations unlock a continuous improvement loop—faster delivery without blind spots.',
-        diagramTitle: 'Operating System · The Dual-Engine AI ↔ QA Flywheel',
-        diagramHTML: `
-          <div class="grid grid-cols-1 lg:grid-cols-11 gap-4 items-stretch">
-            <div class="lg:col-span-5 rounded-xl border border-teal-200 bg-teal-50/50 p-5 space-y-3 diagram-box">
-              <div class="flex items-center justify-between">
-                <span class="font-mono-label px-2 py-0.5 rounded bg-teal-700 text-white text-[10px]">Engine 1 · Efficiency</span>
-                <span class="text-xs font-bold text-teal-950">AI in QA</span>
-              </div>
-              <div class="space-y-2 text-xs">
-                <div class="bg-white rounded-lg border border-teal-200/80 p-3"><strong>Predictive Automation</strong><span class="block text-[11px] text-stone-500 mt-0.5">Accelerate regression cycles by targeting risk first.</span></div>
-                <div class="bg-white rounded-lg border border-teal-200/80 p-3"><strong>Anomaly Detection</strong><span class="block text-[11px] text-stone-500 mt-0.5">Catch drift and flaky failures before release.</span></div>
-                <div class="bg-white rounded-lg border border-teal-200/80 p-3"><strong>Intelligent Prioritization</strong><span class="block text-[11px] text-stone-500 mt-0.5">Optimize coverage without redundant suites.</span></div>
-              </div>
-            </div>
-            <div class="lg:col-span-1 flex lg:flex-col items-center justify-center gap-1.5 py-2">
-              <div class="w-9 h-9 rounded-full bg-stone-900 text-white flex items-center justify-center shadow-sm"><i data-lucide="repeat" class="w-4 h-4"></i></div>
-              <span class="font-mono-label text-[9px] uppercase tracking-wider text-stone-500">Flywheel</span>
-            </div>
-            <div class="lg:col-span-5 rounded-xl border border-amber-200 bg-amber-50/50 p-5 space-y-3 diagram-box">
-              <div class="flex items-center justify-between">
-                <span class="font-mono-label px-2 py-0.5 rounded bg-amber-700 text-white text-[10px]">Engine 2 · Reliability</span>
-                <span class="text-xs font-bold text-amber-950">QA in AI</span>
-              </div>
-              <div class="space-y-2 text-xs">
-                <div class="bg-white rounded-lg border border-amber-200/80 p-3"><strong>Model Validation</strong><span class="block text-[11px] text-stone-500 mt-0.5">Verify fairness, accuracy &amp; robustness.</span></div>
-                <div class="bg-white rounded-lg border border-amber-200/80 p-3"><strong>Data Pipeline Assurance</strong><span class="block text-[11px] text-stone-500 mt-0.5">Keep data clean, secure &amp; compliant.</span></div>
-                <div class="bg-white rounded-lg border border-amber-200/80 p-3"><strong>Edge Cases &amp; Ethics</strong><span class="block text-[11px] text-stone-500 mt-0.5">Probe boundaries and unsafe fallback paths.</span></div>
-              </div>
-            </div>
-          </div>
-        `,
-        takeaways: [
-          { heading: 'Build AI-Literate Teams', text: 'Equip SDETs to understand models and data quality—not just click “run” on AI tools.' },
-          { heading: 'Track Dual Metrics', text: 'Measure both speed (cycle time, triage effort) and trust (fairness, accuracy, data health).' }
-        ],
-        originalPost: 'As QA leaders, we are no longer just gatekeepers of quality—we are architects of trust. AI in QA accelerates regression, detects anomalies, and optimizes coverage. QA in AI ensures models are fair, accurate, and robust, data pipelines are compliant, and ethical boundaries are tested.'
-      },
-      {
-        id: 'ai-human-synergy',
-        isoDate: '2025-08-17',
-        date: 'Aug 17, 2025',
-        theme: 'Leadership',
-        source: 'LinkedIn',
-        sourceUrl: 'https://www.linkedin.com/in/skishorekanna/',
-        diagramType: 'Operating Model',
-        title: 'AI + Human Intelligence: Designing the Division of Labor',
-        subtitle: 'A clear model separating what automation scales effortlessly from what human leaders must continue to own.',
-        keyInsight: 'AI absorbs repetitive scale so humans can invest deeper in empathy, creativity, and high-stakes release judgment.',
-        diagramTitle: 'Strength Allocation · AI Scale × Human Judgment',
-        diagramHTML: `
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
-            <div class="rounded-xl border border-stone-200 bg-white p-5 space-y-2.5 diagram-box">
-              <div class="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-teal-700">AI Brings</div>
-              <div class="p-2.5 rounded-lg bg-stone-50 border border-stone-200/70 text-xs"><strong>Speed</strong> — rapid synthesis &amp; execution</div>
-              <div class="p-2.5 rounded-lg bg-stone-50 border border-stone-200/70 text-xs"><strong>Precision</strong> — pattern detection at scale</div>
-              <div class="p-2.5 rounded-lg bg-stone-50 border border-stone-200/70 text-xs"><strong>Scalability</strong> — parallel 24/7 coverage</div>
-            </div>
-            <div class="rounded-xl bg-stone-900 text-[#FAF9F6] p-5 flex flex-col justify-center items-center text-center gap-2.5 diagram-box">
-              <i data-lucide="sparkles" class="w-6 h-6 text-amber-400"></i>
-              <div class="font-serif-display text-lg font-semibold">Balanced Partnership</div>
-              <p class="text-xs text-stone-300 leading-relaxed">AI handles breadth &amp; repetition; humans own context, ethics &amp; accountability.</p>
-            </div>
-            <div class="rounded-xl border border-stone-200 bg-white p-5 space-y-2.5 diagram-box">
-              <div class="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-amber-700">Humans Bring</div>
-              <div class="p-2.5 rounded-lg bg-stone-50 border border-stone-200/70 text-xs"><strong>Creativity</strong> — novel exploratory scenarios</div>
-              <div class="p-2.5 rounded-lg bg-stone-50 border border-stone-200/70 text-xs"><strong>Empathy</strong> — real customer UX perspective</div>
-              <div class="p-2.5 rounded-lg bg-stone-50 border border-stone-200/70 text-xs"><strong>Judgment</strong> — release go/no-go decisions</div>
-            </div>
-          </div>
-        `,
-        takeaways: [
-          { heading: 'Retain Accountability', text: 'Let AI surface signals and draft scripts—never blindly delegate final sign-off.' },
-          { heading: 'Reinvest Saved Hours', text: 'Redirect time saved on regression triage into architecture reviews and risk discovery.' }
-        ],
-        originalPost: 'AI brings speed, precision, and scalability. Humans bring creativity, empathy, and judgment. Together, they form a partnership that is transforming industries and unlocking new levels of innovation.'
-      },
-      {
-        id: 'efficiency-vs-effectiveness',
-        isoDate: '2025-08-11',
-        date: 'Aug 11, 2025',
-        theme: 'Leadership',
-        source: 'LinkedIn',
-        sourceUrl: 'https://www.linkedin.com/in/skishorekanna/',
-        diagramType: '2×2 Matrix',
-        title: 'Efficiency vs. Effectiveness: Moving Teams to Smart Work',
-        subtitle: 'A diagnostic 2×2 matrix to check whether your engineering team is merely moving fast—or moving fast on the right goals.',
-        keyInsight: 'Efficiency helps you move faster with precision. Effectiveness ensures every step aligns with the right goals. Together, teams exceed expectations.',
-        diagramTitle: '2×2 Matrix · Speed & Precision vs. Goal Alignment',
-        diagramHTML: `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-4 space-y-1 diagram-box">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-amber-950">Right Goal, Slow Pace</span>
-                <span class="font-mono-label text-[10px] text-amber-800">High Effec · Low Eff</span>
-              </div>
-              <p class="text-xs text-stone-600">Important work stalled by manual steps or flaky suites. <strong>Fix:</strong> automate friction.</p>
-            </div>
-            <div class="rounded-xl border-2 border-teal-600 bg-teal-50/70 p-4 space-y-1 diagram-box">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-teal-950">★ Exceeding Expectations</span>
-                <span class="font-mono-label text-[10px] font-semibold text-teal-800">High Both</span>
-              </div>
-              <p class="text-xs text-teal-950">Fast, precise delivery anchored on customer outcomes. <strong>State:</strong> smart work.</p>
-            </div>
-            <div class="rounded-xl border border-stone-200 bg-stone-50 p-4 space-y-1 diagram-box">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-stone-700">Stalled &amp; Misaligned</span>
-                <span class="font-mono-label text-[10px] text-stone-500">Low Both</span>
-              </div>
-              <p class="text-xs text-stone-600">Slow execution and unclear priorities. <strong>Fix:</strong> reset goals before optimizing speed.</p>
-            </div>
-            <div class="rounded-xl border border-stone-300 bg-white p-4 space-y-1 diagram-box">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-stone-900">High-Speed Busywork</span>
-                <span class="font-mono-label text-[10px] text-stone-500">Low Effec · High Eff</span>
-              </div>
-              <p class="text-xs text-stone-600">Shipping fast without reducing risk. <strong>Fix:</strong> re-tie metrics to customer impact.</p>
-            </div>
-          </div>
-        `,
-        takeaways: [
-          { heading: 'Audit Output vs. Outcome', text: 'Verify script counts and run speeds actually lower escaped customer defects.' },
-          { heading: 'Fix Systems, Not Effort', text: 'Eliminate recurring bottlenecks once rather than pushing teams harder every sprint.' }
-        ],
-        originalPost: 'In a world driven by fast-paced deadlines, the real differentiator is smart work. Efficiency helps you move faster with precision. Effectiveness ensures every step is aligned with the right goals.'
-      },
-      {
-        id: 'why-data-structures-matter',
-        isoDate: '2016-05-19',
-        date: 'May 19, 2016',
-        theme: 'Foundations',
-        source: 'Blog',
-        sourceUrl: 'https://kishorekanna.wordpress.com/2016/05/19/importance-of-data-structures/',
-        diagramType: 'Scale Impact Flow',
-        title: 'Why Big Companies Ask Data Structures Questions',
-        subtitle: 'An evergreen engineering note explaining why interview questions on time and space complexity matter once systems hit Terabyte scale.',
-        keyInsight: 'At Megabytes, almost any working code feels fast. At Terabytes across distributed systems, choosing the right data structure determines whether your service stays real-time or stalls.',
-        diagramTitle: 'Scale Comparison · Megabytes vs. Distributed Terabyte Scale',
-        diagramHTML: `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="rounded-xl border border-stone-200 bg-stone-50 p-5 space-y-3 diagram-box">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-stone-800">Small / Classroom Scale</span>
-                <span class="font-mono-label px-2 py-0.5 rounded bg-stone-200 text-stone-700 text-[10px]">MBs of data</span>
-              </div>
-              <div class="space-y-2 text-xs text-stone-600">
-                <div class="bg-white border border-stone-200 rounded-lg p-2.5"><strong>Focus:</strong> Functional correctness only</div>
-                <div class="bg-white border border-stone-200 rounded-lg p-2.5"><strong>Latency:</strong> Delays barely noticeable</div>
-                <div class="bg-white border border-stone-200 rounded-lg p-2.5"><strong>Memory:</strong> Suboptimal structures still pass</div>
-              </div>
-            </div>
-            <div class="rounded-xl border border-orange-300 bg-orange-50/50 p-5 space-y-3 diagram-box">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-orange-950">Distributed Production Scale</span>
-                <span class="font-mono-label px-2 py-0.5 rounded bg-orange-700 text-white text-[10px]">TBs of data</span>
-              </div>
-              <div class="space-y-2 text-xs text-orange-950/90">
-                <div class="bg-white border border-orange-200 rounded-lg p-2.5"><strong>Focus:</strong> Functionality + time &amp; space efficiency</div>
-                <div class="bg-white border border-orange-200 rounded-lg p-2.5"><strong>Latency:</strong> Real-time SLAs permit zero sloppy delays</div>
-                <div class="bg-white border border-orange-200 rounded-lg p-2.5"><strong>Hiring bar:</strong> Efficient problem-solvers, not just coders</div>
-              </div>
-            </div>
-          </div>
-        `,
-        takeaways: [
-          { heading: 'Think Beyond “It Works”', text: 'Always ask how runtime and memory behave when input grows 1,000× in production.' },
-          { heading: 'Tie Theory to Systems', text: 'Data structures are the building blocks that keep large distributed customer platforms responsive.' }
-        ],
-        originalPost: 'Big companies deploy large distributed systems running on several Terabytes (TB) of data. When writing code on this scale, your program must not only do its expected functionality, but do it in less time and less memory. That is why they hire efficient programmers who think about data structures and complexity.'
-      },
-      {
-        id: 'hashtag-based-testing',
-        isoDate: '2016-04-06',
-        date: 'Apr 6, 2016',
-        theme: 'Test Strategy',
-        source: 'Blog',
-        sourceUrl: 'https://kishorekanna.wordpress.com/2016/04/06/hash-tag-based-testing/',
-        diagramType: 'Tag-to-Test Matrix',
-        title: 'Hash Tag Based Testing: Targeted Regression via Component Mapping',
-        subtitle: 'A lightweight traceability pattern from my 2016 blog: tag test cases with module keys so code changes trigger only the tests that matter.',
-        keyInsight: 'When Module A changes, searching #A lets you run only the mapped test cases (e.g., tc1 & tc4) instead of an entire redundant regression suite.',
-        diagramTitle: 'Traceability Matrix · Code Change in Module A → Select #A Tests Only',
-        diagramHTML: `
-          <div class="space-y-4">
-            <div class="grid grid-cols-1 lg:grid-cols-11 gap-3 items-center">
-              <div class="lg:col-span-3 rounded-xl border-2 border-amber-400 bg-amber-50 p-4 text-center diagram-box">
-                <div class="font-mono-label text-[10px] uppercase text-amber-800">Change Detected</div>
-                <div class="font-mono-label text-lg font-bold text-amber-950 mt-1">Module A (#A)</div>
-                <div class="text-[11px] text-amber-900/80 mt-0.5">Filter suite by tag #A</div>
-              </div>
-              <div class="hidden lg:flex lg:col-span-1 justify-center text-stone-400"><i data-lucide="arrow-right" class="w-5 h-5"></i></div>
-              <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
-                <div class="rounded-xl border-2 border-teal-600 bg-teal-50 p-2.5 diagram-box">
-                  <div class="font-mono-label text-xs font-bold text-teal-900">tc1 ✓</div>
-                  <div class="font-mono-label text-[10px] text-teal-700 mt-1">#A #B</div>
-                  <div class="text-[9px] font-semibold text-teal-800 mt-1">RUN</div>
-                </div>
-                <div class="rounded-xl border border-stone-200 bg-stone-50 p-2.5 opacity-60">
-                  <div class="font-mono-label text-xs font-bold text-stone-500">tc2</div>
-                  <div class="font-mono-label text-[10px] text-stone-400 mt-1">#B</div>
-                  <div class="text-[9px] text-stone-400 mt-1">SKIP</div>
-                </div>
-                <div class="rounded-xl border border-stone-200 bg-stone-50 p-2.5 opacity-60">
-                  <div class="font-mono-label text-xs font-bold text-stone-500">tc3</div>
-                  <div class="font-mono-label text-[10px] text-stone-400 mt-1">#C</div>
-                  <div class="text-[9px] text-stone-400 mt-1">SKIP</div>
-                </div>
-                <div class="rounded-xl border-2 border-teal-600 bg-teal-50 p-2.5 diagram-box">
-                  <div class="font-mono-label text-xs font-bold text-teal-900">tc4 ✓</div>
-                  <div class="font-mono-label text-[10px] text-teal-700 mt-1">#A #C</div>
-                  <div class="text-[9px] font-semibold text-teal-800 mt-1">RUN</div>
-                </div>
-                <div class="rounded-xl border border-stone-200 bg-stone-50 p-2.5 opacity-60 col-span-2 sm:col-span-1">
-                  <div class="font-mono-label text-xs font-bold text-stone-500">tc5</div>
-                  <div class="font-mono-label text-[10px] text-stone-400 mt-1">#B #C</div>
-                  <div class="text-[9px] text-stone-400 mt-1">SKIP</div>
-                </div>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-              <div class="rounded-lg bg-white border border-stone-200 p-3"><strong class="block text-stone-900">Best For</strong><span class="text-[11px] text-stone-500">Modular codebases</span></div>
-              <div class="rounded-lg bg-white border border-stone-200 p-3"><strong class="block text-teal-800">Benefit</strong><span class="text-[11px] text-stone-500">Cuts redundant testing</span></div>
-              <div class="rounded-lg bg-white border border-stone-200 p-3"><strong class="block text-amber-800">Upfront Work</strong><span class="text-[11px] text-stone-500">Tag each test case</span></div>
-              <div class="rounded-lg bg-white border border-stone-200 p-3"><strong class="block text-rose-800">Watch-Out</strong><span class="text-[11px] text-stone-500">Careful integration checks</span></div>
-            </div>
-          </div>
-        `,
-        takeaways: [
-          { heading: 'Simple Traceability Scales', text: 'Lightweight #module tags give fast impact analysis without heavy tooling.' },
-          { heading: 'Protect Cross-Module Risk', text: 'Always pair targeted component runs with thoughtful integration testing before release.' }
-        ],
-        originalPost: 'Assign each system component a unique hashtag (#A, #B, #C) and map those tags to test cases. When module A changes, filter for #A and run only the matching test cases (tc1 and tc4) to cut testing time—while still taking care with integration testing.'
-      }
-    ];
-
-    let activeTheme = 'All';
-    let sortOrder = 'newest';
-    let deckIndex = 0;
-    let currentFiltered = [...PLAYBOOKS];
+    let pages = [];
+    let orderedNav = []; // ['about', ...sortedIds]
+    let currentId = 'about';
+    let searchQuery = '';
 
     function escapeHtml(str) {
       return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function renderFilters() {
-      const container = document.getElementById('filterChips');
-      container.innerHTML = THEMES.map(theme => {
-        const count = theme === 'All' ? PLAYBOOKS.length : PLAYBOOKS.filter(p => p.theme === theme).length;
-        const active = activeTheme === theme;
-        return `
-          <button type="button" data-theme="${escapeHtml(theme)}"
-            class="theme-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition cursor-pointer ${
-              active ? 'bg-stone-900 text-[#FAF9F6] border-stone-900' : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-100'
-            }">
-            <span>${escapeHtml(theme)}</span>
-            <span class="font-mono-label text-[10px] ${active ? 'text-stone-300' : 'text-stone-400'}">${count}</span>
-          </button>`;
-      }).join('');
+    function toggleMobileSidebar(show) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      if (show) {
+        sb.classList.remove('-translate-x-full');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        bd.classList.add('hidden');
+      }
+    }
 
-      container.querySelectorAll('.theme-chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeTheme = btn.getAttribute('data-theme');
-          renderFilters();
-          renderPlaybooks();
+    const GITHUB_API_URL = 'https://api.github.com/repos/skishorekanna/skishorekanna.github.io/contents/pages';
+
+    function formatDisplayDate(iso) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return iso || 'Note';
+      const d = new Date(iso + 'T00:00:00');
+      return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function metaFromFilename(filename) {
+      const base = filename.replace(/\.html$/i, '');
+      const m = base.match(/^(\d{4}-\d{2}-\d{2})-(.+)$/);
+      const date = m ? m[1] : '0000-00-00';
+      const slug = m ? m[2] : base;
+      const title = slug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ');
+      return {
+        id: base,
+        date,
+        displayDate: m ? formatDisplayDate(date) : 'Playbook',
+        theme: 'Playbook',
+        title,
+        file: 'pages/' + filename
+      };
+    }
+
+    async function loadManifest() {
+      if (INLINE_BUNDLE) {
+        pages = [...INLINE_BUNDLE.pages];
+      } else {
+        let fallbackMap = {};
+        try {
+          const mRes = await fetch('pages.json?v=' + Date.now());
+          if (mRes.ok) {
+            const arr = await mRes.json();
+            arr.forEach(item => { fallbackMap[item.file] = item; });
+          }
+        } catch (e) {}
+
+        // Auto-discover EVERY .html file in pages/ directly from GitHub!
+        try {
+          const apiRes = await fetch(GITHUB_API_URL);
+          if (!apiRes.ok) throw new Error('GitHub API unavailable');
+          const files = await apiRes.json();
+          const htmlFiles = (Array.isArray(files) ? files : []).filter(
+            f => f.type === 'file' && /\.html$/i.test(f.name) && f.name.toLowerCase() !== 'about.html'
+          );
+          pages = htmlFiles.map(f => {
+            const filePath = 'pages/' + f.name;
+            return fallbackMap[filePath] ? fallbackMap[filePath] : metaFromFilename(f.name);
+          });
+        } catch (err) {
+          // Graceful fallback to pages.json if rate-limited or offline
+          pages = Object.values(fallbackMap);
+        }
+      }
+      // Always sort Latest -> Oldest
+      pages.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      orderedNav = [
+        { id: 'about', title: 'About Me', file: 'pages/about.html' },
+        ...pages
+      ];
+    }
+
+    function renderSidebar() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = pages.filter(p => !q || p.title.toLowerCase().includes(q) || (p.theme || '').toLowerCase().includes(q) || (p.date || '').includes(q));
+      document.getElementById('sidebarCount').textContent = String(pages.length);
+
+      const listEl = document.getElementById('sidebarPagesList');
+      listEl.innerHTML = filtered.map(p => `
+        <a href="#${escapeHtml(p.id)}" data-page-id="${escapeHtml(p.id)}"
+          class="sidebar-link block px-2.5 py-2 rounded-r-lg text-xs text-stone-700 hover:bg-stone-100 transition border-l-[3px] border-transparent ${currentId === p.id ? 'nav-active' : ''}">
+          <div class="leading-snug">${escapeHtml(p.title)}</div>
+          <div class="font-mono-label text-[10px] text-stone-400 mt-0.5">${escapeHtml(p.displayDate || p.date)} · ${escapeHtml(p.theme || 'Note')}</div>
+        </a>
+      `).join('') || '<div class="px-2.5 py-2 text-[11px] text-stone-400">No matches</div>';
+
+      // Highlight About Me link
+      document.querySelectorAll('.sidebar-link[data-page-id="about"]').forEach(el => {
+        el.classList.toggle('nav-active', currentId === 'about');
+      });
+
+      document.querySelectorAll('.sidebar-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          navigateTo(link.getAttribute('data-page-id'));
+          toggleMobileSidebar(false);
         });
       });
     }
 
-    function buildPlaybookInner(p, isDeck = false, displayNum = '01') {
-      const badgeClass = THEME_STYLE[p.theme] || 'bg-stone-100 text-stone-700 border-stone-200';
-      const cols = p.takeaways.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2';
-      return `
-        <div class="space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-stone-200/80 pb-5">
-            <div class="space-y-2 max-w-3xl">
-              <div class="flex flex-wrap items-center gap-2 font-mono-label text-[10px]">
-                <span class="font-semibold text-amber-800">${escapeHtml(displayNum)}</span>
-                <span class="text-stone-300">/</span>
-                <span class="px-2 py-0.5 rounded-full border font-sans text-[11px] font-medium ${badgeClass}">${escapeHtml(p.theme)}</span>
-                <span class="text-stone-400">· ${escapeHtml(p.date)}</span>
-                <span class="px-2 py-0.5 rounded bg-stone-100 text-stone-600">${escapeHtml(p.source)}</span>
-              </div>
-              <h2 class="font-serif-display ${isDeck ? 'text-2xl sm:text-3xl' : 'text-2xl sm:text-[26px]'} font-semibold text-stone-900 leading-tight">${escapeHtml(p.title)}</h2>
-              <p class="text-sm text-stone-600 leading-relaxed">${escapeHtml(p.subtitle)}</p>
-            </div>
-            ${!isDeck ? `
-              <div class="flex items-center gap-2 shrink-0">
-                <a href="#playbook-index" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium text-stone-600 border border-stone-200 hover:bg-stone-100 transition">
-                  ↑ Index
-                </a>
-                <button type="button" data-present-id="${escapeHtml(p.id)}"
-                  class="present-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold text-stone-900 bg-amber-100/80 hover:bg-amber-200/80 border border-amber-300 transition cursor-pointer">
-                  Slide
-                </button>
-              </div>` : ''}
-          </div>
-
-          <div class="rounded-xl bg-stone-50 border-l-2 border-amber-700 px-5 py-3.5">
-            <div class="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-amber-800 mb-1">Core Idea</div>
-            <p class="text-sm text-stone-800 leading-relaxed">${escapeHtml(p.keyInsight)}</p>
-          </div>
-
-          <div class="rounded-xl border border-stone-200 bg-white dot-grid p-4 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between gap-2 font-mono-label text-[11px] font-medium text-stone-600">
-              <span>${escapeHtml(p.diagramTitle)}</span>
-              <span class="hidden sm:inline text-stone-400">${escapeHtml(p.diagramType)}</span>
-            </div>
-            ${p.diagramHTML}
-          </div>
-
-          <div class="grid grid-cols-1 ${cols} gap-3">
-            ${p.takeaways.map((t, i) => `
-              <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
-                <div class="flex items-center gap-2 mb-1">
-                  <span class="font-mono-label text-[10px] font-semibold text-amber-800">0${i + 1}</span>
-                  <h3 class="text-xs font-bold text-stone-900">${escapeHtml(t.heading)}</h3>
-                </div>
-                <p class="text-xs text-stone-600 leading-relaxed">${escapeHtml(t.text)}</p>
-              </div>`).join('')}
-          </div>
-
-          ${!isDeck ? `
-            <details class="group rounded-xl border border-stone-200 bg-white">
-              <summary class="px-4 py-2.5 text-xs font-medium text-stone-600 hover:text-stone-900 cursor-pointer flex items-center justify-between list-none">
-                <span>Original ${escapeHtml(p.source)} post excerpt</span>
-                <span class="font-mono-label text-[10px] text-amber-800 group-open:hidden">expand ↓</span>
-                <span class="font-mono-label text-[10px] text-stone-400 hidden group-open:inline">collapse ↑</span>
-              </summary>
-              <div class="px-4 pb-4 pt-2 text-xs text-stone-600 leading-relaxed border-t border-stone-100 space-y-2">
-                <p>${escapeHtml(p.originalPost)}</p>
-                ${p.sourceUrl ? `<a href="${escapeHtml(p.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-amber-800 hover:underline">Read original on ${escapeHtml(p.source)} ↗</a>` : ''}
-              </div>
-            </details>` : ''}
-        </div>
-      `;
+    async function fetchPageHtml(entry) {
+      if (INLINE_BUNDLE) {
+        if (entry.id === 'about') return INLINE_BUNDLE.about;
+        const found = INLINE_BUNDLE.pages.find(p => p.id === entry.id);
+        return found ? found.html : '<p class="text-sm text-stone-500">Page not found.</p>';
+      }
+      const res = await fetch(entry.file + '?v=' + Date.now());
+      if (!res.ok) throw new Error('Could not load ' + entry.file);
+      return await res.text();
     }
 
-    function renderPlaybooks() {
-      const list = activeTheme === 'All' ? [...PLAYBOOKS] : PLAYBOOKS.filter(p => p.theme === activeTheme);
-      list.sort((a, b) => sortOrder === 'newest'
-        ? (b.isoDate || '').localeCompare(a.isoDate || '')
-        : (a.isoDate || '').localeCompare(b.isoDate || '')
-      );
-      currentFiltered = list;
+    async function navigateTo(id, updateHash = true) {
+      const idx = orderedNav.findIndex(x => x.id === id);
+      const safeIdx = idx >= 0 ? idx : 0;
+      const entry = orderedNav[safeIdx];
+      currentId = entry.id;
+      if (updateHash) history.replaceState(null, '', '#' + entry.id);
 
-      document.getElementById('showingLabel').textContent = `${currentFiltered.length} ${currentFiltered.length === 1 ? 'entry' : 'entries'}, ${sortOrder === 'newest' ? 'latest first' : 'oldest first'}`;
-      document.getElementById('heroPlaybookCount').textContent = String(PLAYBOOKS.length);
+      renderSidebar();
+      const container = document.getElementById('pageContent');
+      try {
+        container.innerHTML = await fetchPageHtml(entry);
+      } catch (err) {
+        container.innerHTML = `<div class="p-4 text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl">${escapeHtml(err.message)}</div>`;
+      }
 
-      const indexBody = document.getElementById('indexTableBody');
-      indexBody.innerHTML = currentFiltered.map((p, i) => {
-        const num = String(i + 1).padStart(2, '0');
-        const badgeClass = THEME_STYLE[p.theme] || 'bg-stone-100 text-stone-700 border-stone-200';
-        return `
-          <tr class="hover:bg-amber-50/40 transition group">
-            <td class="py-3 pl-5 sm:pl-7 pr-3 font-mono-label font-semibold text-stone-400">${num}</td>
-            <td class="py-3 px-3 font-mono-label text-[11px] text-stone-500 whitespace-nowrap">${escapeHtml(p.date)}</td>
-            <td class="py-3 px-3">
-              <a href="#${escapeHtml(p.id)}" class="font-semibold text-stone-900 group-hover:text-amber-900 transition leading-snug block">
-                ${escapeHtml(p.title)}
-              </a>
-            </td>
-            <td class="py-3 px-3 hidden sm:table-cell whitespace-nowrap">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-medium border ${badgeClass}">${escapeHtml(p.theme)}</span>
-            </td>
-            <td class="py-3 px-3 hidden md:table-cell whitespace-nowrap">
-              <span class="font-mono-label text-[10px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-600">${escapeHtml(p.source)}</span>
-            </td>
-            <td class="py-3 pl-3 pr-5 sm:pr-7 text-right whitespace-nowrap">
-              <button type="button" data-present-idx="${i}"
-                class="idx-present-btn px-2.5 py-1 rounded-full text-[11px] font-medium text-stone-700 bg-stone-100 hover:bg-amber-100 hover:text-amber-900 cursor-pointer transition">
-                Slide
-              </button>
-            </td>
-          </tr>`;
-      }).join('');
+      // Update Prev / Next buttons
+      const prev = safeIdx > 0 ? orderedNav[safeIdx - 1] : null;
+      const next = safeIdx < orderedNav.length - 1 ? orderedNav[safeIdx + 1] : null;
+      document.getElementById('pageIndicator').textContent = `${safeIdx + 1} / ${orderedNav.length}`;
 
-      indexBody.querySelectorAll('.idx-present-btn').forEach(btn => {
-        btn.addEventListener('click', () => openDeck(Number(btn.getAttribute('data-present-idx')) || 0));
-      });
+      const topPrev = document.getElementById('btnTopPrev');
+      const topNext = document.getElementById('btnTopNext');
+      const botPrev = document.getElementById('btnBottomPrev');
+      const botNext = document.getElementById('btnBottomNext');
 
-      const container = document.getElementById('playbooksContainer');
-      container.innerHTML = currentFiltered.map((p, i) => `
-        <article id="${escapeHtml(p.id)}" class="editorial-card rounded-2xl p-6 sm:p-8 scroll-mt-32">
-          ${buildPlaybookInner(p, false, String(i + 1).padStart(2, '0'))}
-        </article>
-      `).join('');
+      topPrev.disabled = botPrev.disabled = !prev;
+      topNext.disabled = botNext.disabled = !next;
+      document.getElementById('bottomPrevTitle').textContent = prev ? prev.title : 'Start of notebook';
+      document.getElementById('bottomNextTitle').textContent = next ? next.title : 'End of notebook';
 
-      container.querySelectorAll('.present-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-present-id');
-          const idx = currentFiltered.findIndex(x => x.id === id);
-          openDeck(idx >= 0 ? idx : 0);
-        });
-      });
+      topPrev.onclick = botPrev.onclick = () => prev && navigateTo(prev.id);
+      topNext.onclick = botNext.onclick = () => next && navigateTo(next.id);
 
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       lucide.createIcons();
     }
 
-    function openDeck(idx) {
-      deckIndex = (idx + currentFiltered.length) % currentFiltered.length;
-      const p = currentFiltered[deckIndex];
-      document.getElementById('deckCounter').textContent = `${deckIndex + 1} / ${currentFiltered.length}`;
-      document.getElementById('deckSlideTitle').textContent = p.title;
-      document.getElementById('deckThemeTag').textContent = `${p.theme} · ${p.date} · ${p.source}`;
-      document.getElementById('deckContent').innerHTML = buildPlaybookInner(p, true, String(deckIndex + 1).padStart(2, '0'));
-      document.getElementById('deckModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      lucide.createIcons();
+    async function init() {
+      await loadManifest();
+      const initialHash = location.hash.replace(/^#/, '');
+      const valid = orderedNav.some(x => x.id === initialHash);
+      await navigateTo(valid ? initialHash : 'about', false);
+
+      document.getElementById('sidebarSearch').addEventListener('input', e => {
+        searchQuery = e.target.value;
+        renderSidebar();
+      });
+      document.getElementById('btnMobileSidebar').addEventListener('click', () => {
+        toggleMobileSidebar(document.getElementById('sidebar').classList.contains('-translate-x-full'));
+      });
+      document.getElementById('sidebarBackdrop').addEventListener('click', () => toggleMobileSidebar(false));
+      document.addEventListener('keydown', e => {
+        if (e.target.tagName === 'INPUT') return;
+        const idx = orderedNav.findIndex(x => x.id === currentId);
+        if (e.key === 'ArrowRight' && idx < orderedNav.length - 1) navigateTo(orderedNav[idx + 1].id);
+        if (e.key === 'ArrowLeft' && idx > 0) navigateTo(orderedNav[idx - 1].id);
+      });
     }
 
-    function closeDeck() {
-      document.getElementById('deckModal').classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    document.getElementById('btnStartDeck').addEventListener('click', () => openDeck(0));
-    document.getElementById('deckClose').addEventListener('click', closeDeck);
-    document.getElementById('deckPrev').addEventListener('click', () => openDeck(deckIndex - 1));
-    document.getElementById('deckNext').addEventListener('click', () => openDeck(deckIndex + 1));
-    document.getElementById('deckModal').addEventListener('click', e => {
-      if (e.target.id === 'deckModal') closeDeck();
-    });
-    document.addEventListener('keydown', e => {
-      if (document.getElementById('deckModal').classList.contains('hidden')) return;
-      if (e.key === 'Escape') closeDeck();
-      if (e.key === 'ArrowRight') openDeck(deckIndex + 1);
-      if (e.key === 'ArrowLeft') openDeck(deckIndex - 1);
-    });
-    document.getElementById('sortOrder').addEventListener('change', e => {
-      sortOrder = e.target.value;
-      renderPlaybooks();
-    });
-
-    renderFilters();
-    renderPlaybooks();
+    init();
   </script>
 </body>
 </html>
