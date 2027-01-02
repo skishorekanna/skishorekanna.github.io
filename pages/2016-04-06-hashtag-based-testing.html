@@ -1,4 +1,4 @@
-<article class="space-y-6">
+<article class="space-y-7">
   <header class="border-b border-stone-200 pb-5 space-y-2">
     <div class="flex flex-wrap items-center gap-2 font-mono-label text-[11px]">
       <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-sans font-medium">Test Strategy</span>
@@ -6,14 +6,23 @@
       <span class="px-2 py-0.5 rounded bg-stone-100 text-stone-600">Blog</span>
     </div>
     <h1 class="font-serif-display text-3xl sm:text-4xl font-semibold text-stone-900 leading-tight">Hash Tag Based Testing: Targeted Regression via Component Mapping</h1>
-    <p class="text-sm sm:text-base text-stone-600 leading-relaxed">A lightweight traceability pattern: tag test cases with module keys so code changes trigger only the tests that matter.</p>
+    <p class="text-sm sm:text-base text-stone-600 leading-relaxed">A lightweight traceability idea from my 2016 blog: give every module a simple hashtag so a code change tells you exactly which tests to run.</p>
   </header>
 
+  <section class="space-y-3 text-sm text-stone-700 leading-relaxed max-w-3xl">
+    <p>
+      Every test case touches one or more parts of a system. In modular codebases, developers often change just one component—say Module A—yet QA teams end up re-running everything because there’s no quick way to map which tests actually exercise Module A.
+    </p>
+    <p>
+      The idea here is borrowed straight from social media: give each component a unique key with a <code>#</code> prefix (<code>#A</code>, <code>#B</code>, <code>#C</code>) and attach those tags to every test case that touches it. When Module A changes, you simply search for <code>#A</code> and run the matching subset—cutting out redundant cycles without needing expensive traceability software.
+    </p>
+  </section>
+
   <div class="rounded-xl border border-stone-200 bg-white dot-grid p-4 sm:p-6 space-y-4">
-    <div class="font-mono-label text-[11px] font-medium text-stone-600">Traceability Matrix · Change in Module A → Run #A Tests Only</div>
+    <div class="font-mono-label text-[11px] font-medium text-stone-600">Example · Change in Module A → Run #A Tests Only (tc1 &amp; tc4)</div>
     <div class="grid grid-cols-1 lg:grid-cols-11 gap-3 items-center">
       <div class="lg:col-span-3 rounded-xl border-2 border-amber-400 bg-amber-50 p-4 text-center">
-        <div class="font-mono-label text-[10px] uppercase text-amber-800">Change Detected</div>
+        <div class="font-mono-label text-[10px] uppercase text-amber-800">Code Changed</div>
         <div class="font-mono-label text-lg font-bold text-amber-950 mt-1">Module A (#A)</div>
       </div>
       <div class="hidden lg:flex lg:col-span-1 justify-center text-stone-400 text-lg">→</div>
@@ -26,12 +35,19 @@
       </div>
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-      <div class="rounded-lg bg-white border border-stone-200 p-3"><strong class="block text-stone-900">Best For</strong><span class="text-[11px] text-stone-500">Modular codebases</span></div>
-      <div class="rounded-lg bg-white border border-stone-200 p-3"><strong class="block text-teal-800">Benefit</strong><span class="text-[11px] text-stone-500">Cuts redundant testing</span></div>
-      <div class="rounded-lg bg-white border border-stone-200 p-3"><strong class="block text-amber-800">Upfront Work</strong><span class="text-[11px] text-stone-500">Tag each test case</span></div>
-      <div class="rounded-lg bg-white border border-stone-200 p-3"><strong class="block text-rose-800">Watch-Out</strong><span class="text-[11px] text-stone-500">Careful integration checks</span></div>
+      <div class="rounded-lg bg-white border border-stone-200 p-3"><strong class="block text-stone-900">Where It Fits</strong><span class="text-[11px] text-stone-500">Modular codebases</span></div>
+      <div class="rounded-lg bg-white border border-stone-200 p-3"><strong class="block text-teal-800">Upside</strong><span class="text-[11px] text-stone-500">Avoids redundant runs</span></div>
+      <div class="rounded-lg bg-white border border-stone-200 p-3"><strong class="block text-amber-800">Upfront Work</strong><span class="text-[11px] text-stone-500">Map tags to test cases</span></div>
+      <div class="rounded-lg bg-white border border-stone-200 p-3"><strong class="block text-rose-800">Catch</strong><span class="text-[11px] text-stone-500">Still watch integration risk</span></div>
     </div>
   </div>
 
-  <p class="text-xs text-stone-500">Original article: <a href="https://kishorekanna.wordpress.com/2016/04/06/hash-tag-based-testing/" target="_blank" rel="noopener noreferrer" class="font-semibold text-amber-800 hover:underline">kishorekanna.wordpress.com ↗</a></p>
+  <section class="space-y-3 text-sm text-stone-700 leading-relaxed max-w-3xl">
+    <h2 class="font-serif-display text-xl font-semibold text-stone-900">One caveat worth keeping in mind</h2>
+    <p>
+      Tag-based selection works nicely for fast feedback on feature changes, and it pairs really well with pytest markers or CI filters. Just don’t lean on it blindly for release sign-off: the biggest blind spot is cross-module integration. Keep a small, intentional integration pass in your schedule even when component tags look green.
+    </p>
+  </section>
+
+  <p class="text-xs text-stone-500">Original article: <a href="https://kishorekanna.wordpress.com/2016/04/06/hash-tag-based-testing/" target="_blank" rel="noopener noreferrer" class="font-semibold text-amber-800 hover:underline">kishorekanna.wordpress.com/2016/04/06/hash-tag-based-testing ↗</a></p>
 </article>
